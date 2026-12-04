@@ -1,2 +1,5 @@
 profile.svg
 PROMPT.md
+
+# Local tooling artifacts (browser automation snapshots)
+.playwright-mcp/
