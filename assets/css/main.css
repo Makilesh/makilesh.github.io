@@ -115,7 +115,8 @@ h1, h2, h3, h4, h5 {
   text-wrap: balance;
 }
 
-p { text-wrap: pretty; }
+p, li { text-wrap: pretty; }
+dt { text-wrap: balance; }
 
 a { color: inherit; text-decoration: none; }
 
@@ -456,7 +457,7 @@ html:not(.js) .site-header {
   letter-spacing: -.025em;
   line-height: 1.1;
 }
-.section-head p { max-width: 40em; }
+.section-head p { max-width: 34em; }
 
 /* ---------- Shared project parts ---------- */
 
@@ -721,9 +722,8 @@ html:not(.js) .signal-viz { display: none; }
 .layers li {
   display: grid;
   gap: 1px;
-  padding: 11px 14px 11px 16px;
+  padding: 11px 16px;
   border: 1px solid var(--line);
-  border-left: 2px solid var(--line-3);
   border-radius: 10px;
   background: var(--bg);
 }
@@ -815,7 +815,8 @@ html:not(.js) .signal-viz { display: none; }
   transition: color .2s;
 }
 .index-row:hover .index-title { color: var(--amber-hi); }
-.index-summary { max-width: 62ch; margin-top: 5px; color: var(--fg-2); font-size: .9375rem; line-height: 1.55; }
+/* Archivo's "0" is wide: 1ch spans about 1.35 average characters, so 52ch is near 70 a line. */
+.index-summary { max-width: 52ch; margin-top: 5px; color: var(--fg-2); font-size: .9375rem; line-height: 1.55; }
 .index-tags {
   grid-area: tags;
   display: flex;
@@ -855,7 +856,7 @@ html:not(.js) .signal-viz { display: none; }
 .role-when { margin-top: 14px; color: var(--fg-2); font-size: .9375rem; font-variant-numeric: tabular-nums; }
 .role-where { color: var(--fg-3); font-size: .9375rem; }
 
-.role-points { display: grid; gap: 14px; }
+.role-points { display: grid; gap: 14px; max-width: 36em; }
 .role-points li { position: relative; padding-left: 24px; }
 .role-points li::before {
   content: "";
@@ -952,7 +953,7 @@ html:not(.js) .signal-viz { display: none; }
 .entry-year { flex: none; color: var(--fg-3); font-size: .875rem; font-variant-numeric: tabular-nums; }
 .entry-result { margin-top: 2px; color: var(--fg); font-size: .9375rem; }
 .entry-win { color: var(--amber); font-weight: 500; }
-.entry-note { margin-top: 4px; color: var(--fg-3); font-size: .9375rem; line-height: 1.55; }
+.entry-note { max-width: 34em; margin-top: 4px; color: var(--fg-3); font-size: .9375rem; line-height: 1.55; }
 .entries-tight .entry { padding: 13px 0; }
 .entries-tight .entry-name { font-size: .9375rem; font-weight: 500; }
 .entries-tight .entry-note { margin-top: 1px; font-size: .875rem; }
@@ -1138,8 +1139,8 @@ html:not(.js) .signal-viz { display: none; }
   100% { border-color: rgba(255, 184, 102, .55); color: var(--fg); background: var(--bg); }
 }
 @keyframes layer-on {
-  40% { border-left-color: var(--amber); background: rgba(255, 184, 102, .07); }
-  100% { border-left-color: var(--amber); background: var(--bg); }
+  40% { border-color: var(--amber); background: rgba(255, 184, 102, .07); }
+  100% { border-color: rgba(255, 184, 102, .4); background: var(--bg); }
 }
 @keyframes target-flash { 0%, 35% { border-color: var(--amber); } }
 
