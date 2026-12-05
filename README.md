@@ -16,26 +16,28 @@ Then open <http://localhost:8000>. Opening `index.html` directly from disk also 
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole page: hero, selected work, experience, toolkit, background, contact. All content lives here. |
+| `index.html` | The whole page: name and intro, the voice-agent replay, projects, experience, background, contact. All content lives here. |
 | `assets/css/main.css` | Design tokens (colour, type scale, spacing) at the top, then components and responsive rules. |
-| `assets/js/main.js` | Progressive enhancement: the hero signal, scroll-spy navigation, mobile menu, case-study dialog, project filter, copy buttons. The page is complete without it. |
+| `assets/js/main.js` | Progressive enhancement: the replay, scroll-spy navigation, mobile menu, the header name, copy buttons. The page is complete without it. |
 | `assets/fonts/` | Archivo variable font (latin subset, self-hosted) and its licence. |
-| `assets/img/` | Portrait, project screenshot, social card and touch icon. |
+| `assets/img/` | Portrait, Tab Amnesty screenshot, social card and touch icon. |
 | `404.html` | Not-found page served by GitHub Pages. |
 | `resume.pdf` | Résumé linked from the header and the contact section. |
 
 ## Editing content
 
-- **Projects.** Each project is an element with `data-project` and an `id`. The text shown in its "How it works" dialog is the hidden `.project-details` block inside it, so the summary and the full case study sit side by side in the HTML.
-- **More projects list.** Rows use `data-tags` (`voice`, `rag`, `agents`, `apps`, `ml`) for the filter. The counts on the filter buttons are computed automatically.
-- **Numbers.** Every metric on the page comes from the linked repository's own tests or evaluation notes. Keep it that way when updating them.
-- **Social card.** `assets/img/og-image.jpg` (1200 × 630) was rendered from the same signal component as the hero. If the headline changes, re-render it so link previews match.
+- **Write-ups.** The four featured projects are `article.entry.feature` blocks: what it does, one real example or screenshot, the hardest problem, the results in sentences, then a "How it works" `<details>` with the full notes.
+- **Other projects.** One `li.row` each. A row whose year matches the row above gets `row-year-same`, so the year prints once per run of rows.
+- **The replay.** The figure under the intro draws one turn with the voice agent. Every time in it comes from the markup: `--from`/`--to` on each `.seg` (when a voice speaks) and on each `.ev-gap` (the measured gaps), and `--at` on the speaker labels. Change a number there and the drawing, the brackets and the no-script fallback all follow.
+- **Numbers.** Every figure on the page comes from the linked repository's README, tests or evaluation notes, and the replay's gaps come from the voice engine's measured results. Keep it that way when updating them.
+- **Social card.** `assets/img/og-image.jpg` (1200 × 630) is rendered from the same figure, drawn still. If the name line or the timings change, re-render it so link previews match.
 
 ## Design notes
 
-- **Palette:** warm, low-saturation neutrals with off-white text, and amber `#FFB866` only for actions and measured results. The magma colour map's violets and roses appear only in the hero signal.
-- **Type** is Archivo throughout, on one scale (17 px body up to a 68 px display size shared by the hero and the closing line). Headings use its wider widths (112–115 %) and body text stays at normal width.
-- **The hero signal** is a procedural speech spectrogram drawn on a canvas as a grid of crisp, square cells, 40 rows tall. It passes through four stages that mirror the systems on the page: Listen (raw spectrogram), Retrieve (chunked and quantized), Reason (only the strongest chunks kept) and Respond (re-synthesized as clean harmonics). It pauses offscreen and in background tabs, and it renders a single still frame when the visitor prefers reduced motion.
-- **One grammar below the fold:** the hero's hairline stage rules separate the projects, turn loops and lists; pipeline nodes are cells of the signal; tags of every kind are plain comma-separated text.
+- **A person, then the proof.** The name is the headline, with a photo and a two-sentence intro. The one moving thing is evidence: a real-speed replay of one measured turn with the voice agent, in which the speech is drawn and the gaps are measured.
+- **Palette:** warm, low-saturation neutrals with off-white text. Amber `#FFB866` marks links in use, measured results and the agent's voice; the caller's voice uses the magma colour map, and those colours appear only in the figure.
+- **Type** is Archivo throughout, on one scale from a 14 px caption to the name, the only display size on the page. Headings use its slightly wider widths; body text stays at normal width.
+- **One grid below the hero:** a narrow left column for dates, kinds and labels, and a reading column of about 42 rem for everything else, so projects, roles and background line up the same way.
+- **The replay** is a canvas of crisp, square cells, 40 rows tall, that plays once when it comes into view and pauses offscreen. Under reduced motion, and without script, it shows the whole turn at once.
 
 Archivo is licensed under the SIL Open Font License 1.1 (see `assets/fonts/OFL.txt`).
