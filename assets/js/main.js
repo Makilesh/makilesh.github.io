@@ -217,14 +217,14 @@
       titleEl.textContent = title ? title.textContent.trim() : '';
 
       kickerEl.replaceChildren();
-      const kicker = projectEl.querySelector('.kicker');
+      const kicker = projectEl.querySelector('.project-meta');
       // Spans are separated by a space so the parts are read as separate words.
       const addPart = (part) => {
         if (kickerEl.childNodes.length) kickerEl.append(' ');
         kickerEl.append(part);
       };
       if (kicker) {
-        kicker.querySelectorAll('span').forEach((span) => addPart(span.cloneNode(true)));
+        kicker.querySelectorAll(':scope > span').forEach((span) => addPart(span.cloneNode(true)));
       } else {
         const tags = [...projectEl.querySelectorAll('.index-tags li')].map((li) => li.textContent.trim());
         const year = projectEl.querySelector('.index-year');
@@ -362,12 +362,13 @@
 
   /* ------------------------------------------------------- the hero signal
      A procedural speech signal enters on the left and drifts right through
-     the four stages under the canvas:
-       Listen   - the raw spectrogram, smooth, magma colours
+     the four stages labelled above the canvas:
+       Listen   - the raw spectrogram, magma colours
        Retrieve - cut into chunks and quantized, like an index
        Reason   - only the strongest chunks survive, lit as evidence
        Respond  - re-synthesized as clean harmonics, noise removed
-     Time runs left to right, frequency bottom to top. */
+     Time runs left to right, frequency bottom to top. Every stage is drawn
+     as whole-pixel cells, one spectrogram row per cell, so it stays crisp. */
 
   function initSignal() {
     const figure = document.querySelector('[data-signal]');
@@ -614,8 +615,10 @@
       dpr = Math.min(2, window.devicePixelRatio || 1);
       canvas.width = Math.round(cssW * dpr);
       canvas.height = Math.round(cssH * dpr);
-      colW = Math.min(6.5, Math.max(3, cssW / 240));
+      // CSS sizes the band at 40 cells, so a row is a whole number of pixels;
+      // columns match it, making every cell square.
       rowH = cssH / H;
+      colW = Math.max(3, Math.round(rowH));
       W = Math.ceil(cssW / colW) + 2;
       buffer.width = W;
       buffer.height = H;
@@ -667,41 +670,38 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalCompositeOperation = 'source-over';
       ctx.clearRect(0, 0, cssW, cssH);
-      const dx = (offset - 1) * colW;
-      const dw = W * colW;
+      // Snap the scroll to device pixels so cells keep hard edges as they move.
+      const snap = (v) => Math.round(v * dpr) / dpr;
+      const dx = snap((offset - 1) * colW);
 
-      // Listen and Respond: smooth.
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(buffer, 0, 0, W, H, dx, 0, dw, cssH);
+      // Every stage: nearest-neighbour cells, never a smoothed upscale.
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(buffer, 0, 0, W, H, dx, 0, W * colW, cssH);
 
-      // Retrieve and Reason: crisp chunks with cut gaps.
+      // Retrieve and Reason: cut the index chunks apart.
       const x0 = bounds[1];
       const x1 = bounds[3];
       ctx.save();
       ctx.beginPath();
       ctx.rect(x0, 0, x1 - x0, cssH);
       ctx.clip();
-      ctx.clearRect(x0, 0, x1 - x0, cssH);
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(buffer, 0, 0, W, H, dx, 0, dw, cssH);
       ctx.globalCompositeOperation = 'destination-out';
       ctx.fillStyle = '#000';
-      const gap = Math.max(1, Math.min(2, colW * 0.3));
+      const gap = Math.max(1, Math.round(colW * 0.3));
       for (let x = 0; x < W; x += 1) {
         if ((((head - x) % CHUNK) + CHUNK) % CHUNK !== CHUNK - 1) continue;
-        const lx = (x - 1 + offset) * colW;
+        const lx = dx + x * colW;
         if (lx < x0 - colW || lx > x1 + colW) continue;
-        ctx.fillRect(lx - gap / 2, 0, gap, cssH);
+        ctx.fillRect(snap(lx - gap / 2), 0, gap, cssH);
       }
       for (let j = 1; j < ROWS; j += 1) {
         const y = cssH - j * CHUNK * rowH;
-        ctx.fillRect(x0, y - gap / 2, x1 - x0, gap);
+        ctx.fillRect(x0, snap(y - gap / 2), x1 - x0, gap);
       }
       ctx.restore();
 
-      // Stage boundaries continue the rules under the labels.
-      ctx.fillStyle = 'rgba(85, 74, 110, .6)';
+      // Stage boundaries continue the rules beside the labels (--line-2 on --bg).
+      ctx.fillStyle = 'rgba(94, 88, 80, .6)';
       bounds.forEach((bx) => ctx.fillRect(Math.round(bx), 0, 1, cssH));
     }
 

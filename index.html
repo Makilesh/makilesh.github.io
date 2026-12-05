@@ -7,7 +7,7 @@
   <meta name="description" content="AI/ML engineer in Bangalore building voice agents, RAG pipelines and agentic systems end to end, including Redline, Evra and a full-duplex voice agent, with tests and evaluations behind every number.">
   <link rel="canonical" href="https://makilesh.github.io/">
   <meta name="author" content="Makilesh M">
-  <meta name="theme-color" content="#0f0c17">
+  <meta name="theme-color" content="#12110f">
   <meta name="color-scheme" content="dark">
 
   <meta property="og:type" content="website">
@@ -97,15 +97,10 @@
     <!-- ============================== HERO ============================== -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap">
-        <div class="hero-id reveal reveal-1">
-          <img class="hero-avatar" src="assets/img/avatar.webp" width="52" height="52" alt="" decoding="async">
-          <p class="hero-name"><strong>Makilesh M</strong> <span>AI/ML engineer in Bangalore</span></p>
-        </div>
         <h1 class="hero-title" id="hero-title">I build AI systems that listen, retrieve, reason and respond.</h1>
-        <p class="hero-lede reveal reveal-2">Voice agents, RAG pipelines and agentic systems, designed end to end and measured before I trust them.</p>
-        <div class="hero-actions reveal reveal-3">
+        <p class="hero-lede reveal reveal-1">AI/ML engineer in Bangalore. Voice agents, RAG pipelines and agentic systems, designed end to end and measured before I trust them.</p>
+        <div class="hero-actions reveal reveal-2">
           <a class="btn btn-primary" href="#work">See selected work <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
-          <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a>
           <ul class="hero-links" aria-label="Profiles">
             <li><a class="icon-link" href="https://github.com/Makilesh" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span><span class="sr-only"> (opens in a new tab)</span></a></li>
             <li><a class="icon-link" href="https://www.linkedin.com/in/makilesh/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg><span>LinkedIn</span><span class="sr-only"> (opens in a new tab)</span></a></li>
@@ -114,9 +109,6 @@
       </div>
 
       <figure class="signal" data-signal>
-        <div class="signal-viz">
-          <canvas class="signal-canvas" aria-hidden="true"></canvas>
-        </div>
         <figcaption>
           <span class="sr-only">Illustration: a speech signal flows through four stages, the shape of most systems on this page.</span>
           <ol class="signal-stages">
@@ -126,11 +118,14 @@
             <li data-stage><span class="stage-name">Respond</span> <span class="stage-note">spoken back</span></li>
           </ol>
         </figcaption>
+        <div class="signal-viz">
+          <canvas class="signal-canvas" aria-hidden="true"></canvas>
+        </div>
       </figure>
     </section>
 
     <!-- ============================== WORK ============================== -->
-    <section class="section" id="work" aria-labelledby="work-title">
+    <section class="section section-near" id="work" aria-labelledby="work-title">
       <div class="wrap">
         <header class="section-head">
           <h2 id="work-title">Selected work</h2>
@@ -140,9 +135,9 @@
         <!-- Redline -->
         <article class="flagship" id="redline" data-project aria-labelledby="redline-title">
           <div class="flagship-main">
-            <p class="kicker"><span>M&amp;A due diligence</span> <span>2026</span></p>
             <h3 class="flagship-title" id="redline-title" data-title>Redline</h3>
-            <p class="project-summary">Ask an M&amp;A data room a question and get an answer whose every figure is checked against its source. When the documents don't say, Redline says so instead of guessing.</p>
+            <p class="project-meta"><span>M<span class="amp">&amp;</span>A due diligence</span> <span>2026</span></p>
+            <p class="project-summary">Ask an M<span class="amp">&amp;</span>A data room a question and get an answer whose every figure is checked against its source. When the documents don't say, Redline says so instead of guessing.</p>
             <dl class="metrics">
               <div><dt>unanswerable questions with nothing fabricated</dt><dd>6/6</dd></div>
               <div><dt>answerable questions answered</dt><dd>34/35</dd></div>
@@ -157,7 +152,7 @@
               <a class="btn btn-primary btn-small" data-link href="https://redline-silk-nine.vercel.app" target="_blank" rel="noopener">Live demo<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only"> of Redline (opens in a new tab)</span></a>
               -->
               <a class="btn btn-ghost btn-small" data-link href="https://github.com/Makilesh/redline-diligence" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Code<span class="sr-only"> for Redline on GitHub (opens in a new tab)</span></a>
-              <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">Read more<span class="sr-only"> about Redline</span></button>
+              <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">How it works<span class="sr-only">: Redline</span></button>
             </div>
           </div>
           <div class="flagship-system">
@@ -197,8 +192,8 @@
         <!-- Evra -->
         <article class="flagship flagship-flip" id="evra" data-project aria-labelledby="evra-title">
           <div class="flagship-main">
-            <p class="kicker"><span>Local-first meeting notes</span> <span>2026</span></p>
             <h3 class="flagship-title" id="evra-title" data-title>Evra</h3>
+            <p class="project-meta"><span>Local-first meeting notes</span> <span>2026</span></p>
             <p class="project-summary">A Windows app that records your mic and the call audio, transcribes it on your PC and writes meeting notes where every point cites the transcript. Nothing leaves your computer.</p>
             <dl class="metrics">
               <div><dt>faster than real time, speech recognition on CPU</dt><dd>~30×</dd></div>
@@ -211,7 +206,7 @@
             </ul>
             <div class="project-actions">
               <a class="btn btn-ghost btn-small" data-link href="https://github.com/Makilesh/Evra" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Code<span class="sr-only"> for Evra on GitHub (opens in a new tab)</span></a>
-              <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">Read more<span class="sr-only"> about Evra</span></button>
+              <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">How it works<span class="sr-only">: Evra</span></button>
             </div>
           </div>
           <div class="flagship-system">
@@ -250,24 +245,24 @@
         <div class="cases">
           <!-- Voice agent -->
           <article class="case" id="voice-agent" data-project aria-labelledby="voice-agent-title">
-            <p class="kicker"><span>Voice AI</span> <span>2025 to 2026</span></p>
             <h3 class="case-title" id="voice-agent-title" data-title>Full-duplex voice agent</h3>
+            <p class="project-meta"><span>Voice AI</span> <span>2025 to 2026</span></p>
             <p class="project-summary">A voice agent that keeps listening while it talks, so callers can interrupt it. Built for Shamla Tech to answer questions about its services and steer interested callers toward a consultation.</p>
             <ol class="flow" aria-label="Turn loop">
               <li>Listen</li><li>Transcribe</li><li>Think</li><li>Speak</li><li>Yield</li>
             </ol>
             <dl class="metrics metrics-compact">
+              <div><dt>from final transcript to first spoken audio</dt><dd>0.25 s</dd></div>
               <div><dt>to stop talking when a caller cuts in</dt><dd>0.24 s</dd></div>
-              <div><dt>to a streamed spoken reply</dt><dd>1.5 s</dd></div>
               <div><dt>test clips transcribed correctly</dt><dd>22/24</dd></div>
             </dl>
-            <p class="metric-note">Measured on an RTX laptop GPU with synthetic callers and a mock LLM endpoint.</p>
+            <p class="metric-note">Measured on an RTX laptop GPU with synthetic callers. The 0.25 s uses an instant mock LLM; a real model's time to first token adds to it.</p>
             <ul class="stack" aria-label="Built with">
               <li>RealtimeSTT</li><li>faster-whisper</li><li>Silero VAD</li><li>Kokoro</li><li>Groq</li><li>Gemini</li><li>Ollama</li>
             </ul>
             <div class="project-actions">
               <a class="btn btn-ghost btn-small" data-link href="https://github.com/Makilesh/voice_engine_MVP" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Code<span class="sr-only"> for the voice agent on GitHub (opens in a new tab)</span></a>
-              <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">Read more<span class="sr-only"> about the voice agent</span></button>
+              <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">How it works<span class="sr-only">: the voice agent</span></button>
             </div>
             <div class="project-details" data-details-content>
               <h4>The problem</h4>
@@ -281,6 +276,8 @@
               </ul>
               <h4>Results</h4>
               <ul>
+                <li>0.23 to 0.25 s from the final transcript to the first spoken audio with an instant LLM (0.45 to 0.55 s on CPU only).</li>
+                <li>0.8 to 0.9 s from the caller stopping to the transcript being ready, most of it end-of-turn detection.</li>
                 <li>0.24 s with a headset and 0.3 s on speakers from the caller starting to talk to the agent stopping.</li>
                 <li>1.5 s to a streamed reply with a cloud-like LLM (0.5 s to first token, 100 tokens/s).</li>
                 <li>22 of 24 test clips transcribed correctly.</li>
@@ -292,8 +289,8 @@
 
           <!-- Discharge agent -->
           <article class="case" id="discharge-agent" data-project aria-labelledby="discharge-agent-title">
-            <p class="kicker"><span>Clinical AI</span> <span>2026</span></p>
             <h3 class="case-title" id="discharge-agent-title" data-title>Discharge summary agent</h3>
+            <p class="project-meta"><span>Clinical AI</span> <span>2026</span></p>
             <p class="project-summary">Reads a long, messy hospital record and drafts a structured discharge summary for a clinician to review. It never invents data: gaps are marked and conflicts escalated.</p>
             <ol class="flow" aria-label="Agent loop">
               <li>Read</li><li>Reason</li><li>Cross-check</li><li>Compile</li><li>Flag</li>
@@ -309,7 +306,7 @@
             </ul>
             <div class="project-actions">
               <a class="btn btn-ghost btn-small" data-link href="https://github.com/Makilesh/discharge_summary_agent" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Code<span class="sr-only"> for the discharge summary agent on GitHub (opens in a new tab)</span></a>
-              <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">Read more<span class="sr-only"> about the discharge summary agent</span></button>
+              <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">How it works<span class="sr-only">: the discharge summary agent</span></button>
             </div>
             <div class="project-details" data-details-content>
               <h4>How it works</h4>
@@ -328,8 +325,8 @@
 
           <!-- Tab Amnesty -->
           <article class="case" id="tab-amnesty" data-project aria-labelledby="tab-amnesty-title">
-            <p class="kicker"><span>Browser extension</span> <span>2026</span></p>
             <h3 class="case-title" id="tab-amnesty-title" data-title>Tab Amnesty</h3>
+            <p class="project-meta"><span>Browser extension</span> <span>2026</span></p>
             <p class="project-summary">Groups your open tabs by what you were doing and puts a whole project away in one click, searchable and back in one click. Everything stays on your computer.</p>
             <figure class="shot">
               <img src="assets/img/tab-amnesty.webp" width="760" height="475" loading="lazy" decoding="async" alt="Tab Amnesty listing open tabs grouped into an asyncio project, with an Archive and close button for the whole group.">
@@ -345,7 +342,7 @@
             <div class="project-actions">
               <a class="btn btn-ghost btn-small" data-link href="https://github.com/Makilesh/Chrome_tab_amnesty/releases" target="_blank" rel="noopener">Download v0.3.0<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only"> of Tab Amnesty from GitHub releases (opens in a new tab)</span></a>
               <a class="btn btn-ghost btn-small" data-link href="https://github.com/Makilesh/Chrome_tab_amnesty" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Code<span class="sr-only"> for Tab Amnesty on GitHub (opens in a new tab)</span></a>
-              <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">Read more<span class="sr-only"> about Tab Amnesty</span></button>
+              <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">How it works<span class="sr-only">: Tab Amnesty</span></button>
             </div>
             <div class="project-details" data-details-content>
               <h4>How it works</h4>
@@ -363,13 +360,13 @@
 
           <!-- PII detection -->
           <article class="case" id="pii-detection" data-project aria-labelledby="pii-detection-title">
-            <p class="kicker"><span>Compliance AI</span> <span>2026</span></p>
             <h3 class="case-title" id="pii-detection-title" data-title>Sensitive data detection</h3>
+            <p class="project-meta"><span>Compliance AI</span> <span>2026</span></p>
             <p class="project-summary">Upload a PDF, TXT or CSV to find personal and confidential data, score the risk, get a redacted copy and ask cited questions about the document.</p>
-            <ol class="layers" aria-label="Detection layers">
-              <li><span class="layer-name">Rules and checksums</span><span class="layer-note">Aadhaar (Verhoeff), cards (Luhn), PAN, IFSC</span></li>
-              <li><span class="layer-name">Names and entities</span><span class="layer-note">Structural cues and spaCy NER</span></li>
-              <li><span class="layer-name">LLM sweep</span><span class="layer-note">Finds what rules miss; every snippet verified against the source text</span></li>
+            <ol class="pipeline pipeline-compact" aria-label="Detection layers">
+              <li><span class="step-name">Rules and checksums</span><span class="step-detail">Aadhaar (Verhoeff), cards (Luhn), PAN, IFSC</span></li>
+              <li><span class="step-name">Names and entities</span><span class="step-detail">Structural cues and spaCy NER</span></li>
+              <li><span class="step-name">LLM sweep</span><span class="step-detail">Finds what rules miss; every snippet verified against the source text</span></li>
             </ol>
             <dl class="metrics metrics-compact">
               <div><dt>tests</dt><dd>120</dd></div>
@@ -379,7 +376,7 @@
             </ul>
             <div class="project-actions">
               <a class="btn btn-ghost btn-small" data-link href="https://github.com/Makilesh/Sensitive_Data_Detection-Compliance_Assistant" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Code<span class="sr-only"> for sensitive data detection on GitHub (opens in a new tab)</span></a>
-              <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">Read more<span class="sr-only"> about sensitive data detection</span></button>
+              <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">How it works<span class="sr-only">: sensitive data detection</span></button>
             </div>
             <div class="project-details" data-details-content>
               <h4>How it works</h4>
@@ -387,7 +384,7 @@
                 <li>Rules first: regular expressions with checksum validation (Verhoeff for Aadhaar, Luhn for card numbers, plus PAN and IFSC formats). The LLM is never trusted to find these.</li>
                 <li>Names come from structural cues and spaCy NER; a Gemini sweep then catches non-English names and places, and every snippet it returns is checked against the source text and dropped if absent.</li>
                 <li>Risk scoring weighs each finding's severity by count and density, mapped to low, medium or high.</li>
-                <li>Document Q&amp;A runs over masked chunks: all-MiniLM-L6-v2 embeddings in FAISS fused with BM25 through Reciprocal Rank Fusion, refusing below a similarity floor.</li>
+                <li>Document Q<span class="amp">&amp;</span>A runs over masked chunks: all-MiniLM-L6-v2 embeddings in FAISS fused with BM25 through Reciprocal Rank Fusion, refusing below a similarity floor.</li>
                 <li>Rate-limit-aware Gemini model rotation with a local Ollama qwen2.5:14b fallback, occurrence-complete redaction with TXT, PDF and CSV export, and an audit log that stores no personal data.</li>
               </ul>
               <h4>Results</h4>
@@ -406,7 +403,7 @@
               <button type="button" aria-pressed="false" data-filter="rag" data-label="RAG">RAG <span class="count" data-count></span></button>
               <button type="button" aria-pressed="false" data-filter="agents" data-label="agent">Agents <span class="count" data-count></span></button>
               <button type="button" aria-pressed="false" data-filter="apps" data-label="LLM app">LLM apps <span class="count" data-count></span></button>
-              <button type="button" aria-pressed="false" data-filter="ml" data-label="ML and tooling">ML and tools <span class="count" data-count></span></button>
+              <button type="button" aria-pressed="false" data-filter="ml" data-label="ML and tools">ML and tools <span class="count" data-count></span></button>
             </div>
           </div>
           <p class="sr-only" aria-live="polite" data-filter-status></p>
@@ -420,7 +417,7 @@
               </div>
               <ul class="index-tags" aria-label="Areas"><li>Voice</li><li>RAG</li></ul>
               <div class="index-actions">
-                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">Details<span class="sr-only"> about Meeting Copilot</span></button>
+                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">How it works<span class="sr-only">: Meeting Copilot</span></button>
                 <a class="btn btn-ghost btn-small btn-icon" data-link href="https://github.com/Makilesh/SME_voice_agent" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="sr-only">Meeting Copilot code on GitHub (opens in a new tab)</span></a>
               </div>
               <div class="project-details" data-details-content>
@@ -443,7 +440,7 @@
               </div>
               <ul class="index-tags" aria-label="Areas"><li>Agents</li><li>Voice</li></ul>
               <div class="index-actions">
-                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">Details<span class="sr-only"> about the exit interview agent</span></button>
+                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">How it works<span class="sr-only">: the exit interview agent</span></button>
                 <a class="btn btn-ghost btn-small btn-icon" data-link href="https://github.com/Makilesh/Exit_Interview_Bot" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="sr-only">Exit interview agent code on GitHub (opens in a new tab)</span></a>
               </div>
               <div class="project-details" data-details-content>
@@ -467,7 +464,7 @@
               </div>
               <ul class="index-tags" aria-label="Areas"><li>RAG</li><li>LLM apps</li></ul>
               <div class="index-actions">
-                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">Details<span class="sr-only"> about the procurement RAG chatbot</span></button>
+                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">How it works<span class="sr-only">: the procurement RAG chatbot</span></button>
                 <a class="btn btn-ghost btn-small btn-icon" data-link href="https://github.com/Makilesh/opkey_procurement_rag_assistant" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="sr-only">Procurement RAG chatbot code on GitHub (opens in a new tab)</span></a>
               </div>
               <div class="project-details" data-details-content>
@@ -491,7 +488,7 @@
               <ul class="index-tags" aria-label="Areas"><li>LLM apps</li></ul>
               <div class="index-actions">
                 <a class="btn btn-text btn-small" data-link href="https://nagar-kuraiteer.onrender.com/app/citizen.html" target="_blank" rel="noopener">Live demo<span class="sr-only"> of Nagar Kuraiteer (opens in a new tab)</span></a>
-                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">Details<span class="sr-only"> about Nagar Kuraiteer</span></button>
+                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">How it works<span class="sr-only">: Nagar Kuraiteer</span></button>
                 <a class="btn btn-ghost btn-small btn-icon" data-link href="https://github.com/Makilesh/TN_Govt_assisting_chatbot" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="sr-only">Nagar Kuraiteer code on GitHub (opens in a new tab)</span></a>
               </div>
               <div class="project-details" data-details-content>
@@ -514,7 +511,7 @@
               </div>
               <ul class="index-tags" aria-label="Areas"><li>Agents</li></ul>
               <div class="index-actions">
-                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">Details<span class="sr-only"> about Last Day</span></button>
+                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">How it works<span class="sr-only">: Last Day</span></button>
                 <a class="btn btn-ghost btn-small btn-icon" data-link href="https://github.com/Makilesh/Lastday_Offboarding_agent" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="sr-only">Last Day code on GitHub (opens in a new tab)</span></a>
               </div>
               <div class="project-details" data-details-content>
@@ -533,11 +530,11 @@
               <span class="index-year">2026</span>
               <div class="index-main">
                 <h4 class="index-title" data-title>Agentic RAG</h4>
-                <p class="index-summary">Document Q&amp;A over PDF, Word, PowerPoint, Excel and text files that rewrites weak queries and retrieves again before answering with citations.</p>
+                <p class="index-summary">Document Q<span class="amp">&amp;</span>A over PDF, Word, PowerPoint, Excel and text files that rewrites weak queries and retrieves again before answering with citations.</p>
               </div>
               <ul class="index-tags" aria-label="Areas"><li>RAG</li><li>Agents</li></ul>
               <div class="index-actions">
-                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">Details<span class="sr-only"> about Agentic RAG</span></button>
+                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">How it works<span class="sr-only">: Agentic RAG</span></button>
                 <a class="btn btn-ghost btn-small btn-icon" data-link href="https://github.com/Makilesh/AGENTIC_RAG" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="sr-only">Agentic RAG code on GitHub (opens in a new tab)</span></a>
               </div>
               <div class="project-details" data-details-content>
@@ -552,6 +549,50 @@
               </div>
             </li>
 
+            <li class="index-row" id="ai-cmo" data-project data-tags="agents">
+              <span class="index-year">2026</span>
+              <div class="index-main">
+                <h4 class="index-title" data-title>AI CMO</h4>
+                <p class="index-summary">Four agents (analyst, strategist, executor and critic) turn a marketing problem into an action plan. The critic scores each plan and can force a refinement or a full replan, up to 3 rounds.</p>
+              </div>
+              <ul class="index-tags" aria-label="Areas"><li>Agents</li></ul>
+              <div class="index-actions">
+                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">How it works<span class="sr-only">: AI CMO</span></button>
+                <a class="btn btn-ghost btn-small btn-icon" data-link href="https://github.com/Makilesh/Chief_Marketing_Officer_Agent" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="sr-only">AI CMO code on GitHub (opens in a new tab)</span></a>
+              </div>
+              <div class="project-details" data-details-content>
+                <h5>How it works</h5>
+                <ul>
+                  <li>A LangGraph workflow driving CrewAI role-based agents.</li>
+                  <li>Critic severity below 0.3 accepts the plan, 0.3 to 0.7 refines the execution, and above 0.7 rejects it and replans the strategy.</li>
+                  <li>Optional campaign memory, and a mock mode that runs the whole loop without LLM calls.</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="index-row" id="org-security" data-project data-tags="ml">
+              <span class="index-year">2026</span>
+              <div class="index-main">
+                <h4 class="index-title" data-title>GitHub org security scanner</h4>
+                <p class="index-summary">Scans every repository in a GitHub organization for Dependabot advisories and stale access, scores each person's contribution per repo, and suggests (never performs) access removals.</p>
+              </div>
+              <ul class="index-tags" aria-label="Areas"><li>Tools</li></ul>
+              <div class="index-actions">
+                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">How it works<span class="sr-only">: the GitHub org security scanner</span></button>
+                <a class="btn btn-ghost btn-small btn-icon" data-link href="https://github.com/Makilesh/Github_Org_Security" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="sr-only">GitHub org security scanner code on GitHub (opens in a new tab)</span></a>
+              </div>
+              <div class="project-details" data-details-content>
+                <h5>How it works</h5>
+                <ul>
+                  <li>An activity score from log-scaled commits, reviews and pull requests with a 180-day half-life, weighed against each person's permission level.</li>
+                  <li>A rate-limit-aware HTTP client with ETag caching and Retry-After handling; idempotent SQLite upserts and resumable runs.</li>
+                  <li>Org owners, bots and allowlisted accounts are never flagged.</li>
+                  <li>Writes one self-contained HTML dashboard that works offline, with a deterministic demo mode.</li>
+                </ul>
+                <p class="detail-note">156 tests, with CI and a weekly scan workflow.</p>
+              </div>
+            </li>
+
             <li class="index-row" id="legal-engine" data-project data-tags="rag agents">
               <span class="index-year">2025</span>
               <div class="index-main">
@@ -560,7 +601,7 @@
               </div>
               <ul class="index-tags" aria-label="Areas"><li>RAG</li><li>Agents</li></ul>
               <div class="index-actions">
-                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">Details<span class="sr-only"> about the AI Legal Engine</span></button>
+                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">How it works<span class="sr-only">: the AI Legal Engine</span></button>
                 <a class="btn btn-ghost btn-small btn-icon" data-link href="https://github.com/Makilesh/AI_Legal_Agent" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="sr-only">AI Legal Engine code on GitHub (opens in a new tab)</span></a>
               </div>
               <div class="project-details" data-details-content>
@@ -583,7 +624,7 @@
               </div>
               <ul class="index-tags" aria-label="Areas"><li>LLM apps</li></ul>
               <div class="index-actions">
-                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">Details<span class="sr-only"> about the lead qualification pipeline</span></button>
+                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">How it works<span class="sr-only">: the lead qualification pipeline</span></button>
                 <a class="btn btn-ghost btn-small btn-icon" data-link href="https://github.com/Makilesh/AI_Sales_Agent" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="sr-only">Lead qualification pipeline code on GitHub (opens in a new tab)</span></a>
               </div>
               <div class="project-details" data-details-content>
@@ -597,27 +638,6 @@
               </div>
             </li>
 
-            <li class="index-row" id="ai-cmo" data-project data-tags="agents">
-              <span class="index-year">2026</span>
-              <div class="index-main">
-                <h4 class="index-title" data-title>AI CMO</h4>
-                <p class="index-summary">Four agents (analyst, strategist, executor and critic) turn a marketing problem into an action plan. The critic scores each plan and can force a refinement or a full replan, up to 3 rounds.</p>
-              </div>
-              <ul class="index-tags" aria-label="Areas"><li>Agents</li></ul>
-              <div class="index-actions">
-                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">Details<span class="sr-only"> about AI CMO</span></button>
-                <a class="btn btn-ghost btn-small btn-icon" data-link href="https://github.com/Makilesh/Chief_Marketing_Officer_Agent" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="sr-only">AI CMO code on GitHub (opens in a new tab)</span></a>
-              </div>
-              <div class="project-details" data-details-content>
-                <h5>How it works</h5>
-                <ul>
-                  <li>A LangGraph workflow driving CrewAI role-based agents.</li>
-                  <li>Critic severity below 0.3 accepts the plan, 0.3 to 0.7 refines the execution, and above 0.7 rejects it and replans the strategy.</li>
-                  <li>Optional campaign memory, and a mock mode that runs the whole loop without LLM calls.</li>
-                </ul>
-              </div>
-            </li>
-
             <li class="index-row" id="cua-delc" data-project data-tags="ml">
               <span class="index-year">2025</span>
               <div class="index-main">
@@ -626,7 +646,7 @@
               </div>
               <ul class="index-tags" aria-label="Areas"><li>ML</li></ul>
               <div class="index-actions">
-                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">Details<span class="sr-only"> about the lung X-ray classifier</span></button>
+                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">How it works<span class="sr-only">: the lung X-ray classifier</span></button>
                 <a class="btn btn-ghost btn-small btn-icon" data-link href="https://github.com/Makilesh/weighted_soft_voting_for_lung_disease_classification" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="sr-only">Lung X-ray classifier code on GitHub (opens in a new tab)</span></a>
               </div>
               <div class="project-details" data-details-content>
@@ -638,29 +658,6 @@
                   <li>Fine-tuned on the COVID-19 Radiography Dataset from ImageNet weights, with a Streamlit app.</li>
                 </ul>
                 <p class="detail-note">A research and education project, not a medical device.</p>
-              </div>
-            </li>
-
-            <li class="index-row" id="org-security" data-project data-tags="ml">
-              <span class="index-year">2026</span>
-              <div class="index-main">
-                <h4 class="index-title" data-title>GitHub org security scanner</h4>
-                <p class="index-summary">Scans every repository in a GitHub organization for Dependabot advisories and stale access, scores each person's contribution per repo, and suggests (never performs) access removals.</p>
-              </div>
-              <ul class="index-tags" aria-label="Areas"><li>Tools</li></ul>
-              <div class="index-actions">
-                <button class="btn btn-text btn-small" type="button" data-details aria-haspopup="dialog">Details<span class="sr-only"> about the GitHub org security scanner</span></button>
-                <a class="btn btn-ghost btn-small btn-icon" data-link href="https://github.com/Makilesh/Github_Org_Security" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="sr-only">GitHub org security scanner code on GitHub (opens in a new tab)</span></a>
-              </div>
-              <div class="project-details" data-details-content>
-                <h5>How it works</h5>
-                <ul>
-                  <li>An activity score from log-scaled commits, reviews and pull requests with a 180-day half-life, weighed against each person's permission level.</li>
-                  <li>A rate-limit-aware HTTP client with ETag caching and Retry-After handling; idempotent SQLite upserts and resumable runs.</li>
-                  <li>Org owners, bots and allowlisted accounts are never flagged.</li>
-                  <li>Writes one self-contained HTML dashboard that works offline, with a deterministic demo mode.</li>
-                </ul>
-                <p class="detail-note">156 tests, with CI and a weekly scan workflow.</p>
               </div>
             </li>
           </ul>
@@ -677,14 +674,31 @@
       <div class="wrap">
         <header class="section-head">
           <h2 id="experience-title">Experience</h2>
-          <p>Where the voice and retrieval work started: production AI for calling, meetings and lead generation.</p>
+          <p>Production AI at two companies: permit-compliance agents and customer-facing assistants at Ivorah, and voice, meeting and lead-generation systems at Shamla Tech.</p>
         </header>
+
+        <article class="role">
+          <div class="role-meta">
+            <h3 class="role-title">AI Engineer</h3>
+            <p class="role-org">Ivorah</p>
+            <p class="role-when"><time datetime="2026-09">Sep 2026</time> to <time datetime="2026-11">Nov 2026</time></p>
+          </div>
+          <div class="role-body">
+            <ul class="role-points">
+              <li>Built a Permit Check Agent that tells renovation teams whether a project needs a building permit, from which office, and which inspections apply. AI reads the scope while a rules engine applies the building codes, so the system never guesses on a compliance decision, proven by 10,000 randomized property tests.</li>
+              <li>Developed an AI research agent that profiles government permit offices from their websites and backs every fact with a saved source. Piloted on 23 offices at about a cent each, and validated by 1,100+ unit tests.</li>
+              <li>Launched Iva, Ivorah's AI website assistant, which answers visitors and books discovery calls. Its release was gated on an 81-case evaluation suite (81/81 passing, 43 of them critical), and code-level guardrails block unapproved prices and claims.</li>
+              <li>Engineered Iva's meeting assistant for Ivorah's app and website: it transcribes customer meetings live, answers questions during the call and sends both sides a cited summary. Its core, Evra, transcribes over 30× faster than real time.</li>
+            </ul>
+            <p class="role-related"><span class="role-label">Related</span> <a class="text-link" href="#evra">Evra</a></p>
+          </div>
+        </article>
 
         <article class="role">
           <div class="role-meta">
             <h3 class="role-title">AI Developer Intern</h3>
             <p class="role-org">Shamla Tech Solutions</p>
-            <p class="role-when"><time datetime="2025-09">Sep 2025</time> to <time datetime="2026-03">Mar 2026</time></p>
+            <p class="role-when"><time datetime="2025-09">Sep 2025</time> to <time datetime="2026-02">Feb 2026</time></p>
             <p class="role-where">Coimbatore, India</p>
           </div>
           <div class="role-body">
@@ -702,7 +716,7 @@
     </section>
 
     <!-- ============================== TOOLKIT ============================== -->
-    <section class="section" id="toolkit" aria-labelledby="toolkit-title">
+    <section class="section section-near" id="toolkit" aria-labelledby="toolkit-title">
       <div class="wrap">
         <header class="section-head">
           <h2 id="toolkit-title">Toolkit</h2>
@@ -730,7 +744,7 @@
             <h3 id="tg-agents">Agents and orchestration</h3>
             <p>Stateful agent graphs with hard limits, verification steps and human approval.</p>
             <ul class="tools">
-              <li>LangGraph</li><li>LangChain</li><li>CrewAI</li><li>AutoGen</li><li>Model Context Protocol</li><li>LiteLLM</li><li>Pydantic</li>
+              <li>LangGraph</li><li>LangChain</li><li>CrewAI</li><li>Model Context Protocol</li><li>LiteLLM</li><li>Pydantic</li>
             </ul>
             <p class="seen-in">Used in <a class="text-link" href="#redline">Redline</a>, <a class="text-link" href="#discharge-agent">the discharge agent</a>, <a class="text-link" href="#last-day">Last Day</a></p>
           </section>
@@ -774,13 +788,18 @@
         <div class="background">
           <div class="about">
             <img class="about-photo" src="assets/img/portrait.webp" width="400" height="500" loading="lazy" decoding="async" alt="Makilesh M in a dark suit, standing outdoors at night.">
-            <p>I'm Makilesh, an AI/ML engineer in Bangalore. I studied computer science at SKCET, Coimbatore, and interned as an AI developer at Shamla Tech. I care most about the parts of an AI system that decide whether people can trust it: grounding, refusal paths, latency and tests.</p>
+            <p>I'm Makilesh, an AI/ML engineer in Bangalore. I studied computer science at SKCET, Coimbatore, interned as an AI developer at Shamla Tech, then worked as an AI engineer at Ivorah. I care most about the parts of an AI system that decide whether people can trust it: grounding, refusal paths, latency and tests.</p>
           </div>
 
           <div class="background-lists">
             <section aria-labelledby="hackathons-title">
               <h3 class="list-title" id="hackathons-title">Hackathons</h3>
               <ul class="entries">
+                <li class="entry">
+                  <p class="entry-head"><span class="entry-name">Claude ADHD Hacks</span><span class="entry-year">2026</span></p>
+                  <p class="entry-result">Finalist</p>
+                  <p class="entry-note">AI engineer on an OCR screen-memory layer exposed to LLMs through MCP.</p>
+                </li>
                 <li class="entry">
                   <p class="entry-head"><span class="entry-name">THIRAN</span><span class="entry-year">2025</span></p>
                   <p class="entry-result">Finalist, top 5 of 500+ teams</p>
@@ -793,7 +812,7 @@
                 </li>
                 <li class="entry">
                   <p class="entry-head"><span class="entry-name">IMPACT X</span><span class="entry-year">2024</span></p>
-                  <p class="entry-result">Finalist, top 3 of 200+ teams</p>
+                  <p class="entry-result">Finalist, top 3 of 200 teams</p>
                   <p class="entry-note">Led a team of four building an AI crime-detection system with YOLOv8 and CNNs for real-time video analysis.</p>
                 </li>
               </ul>
@@ -813,10 +832,7 @@
               <h3 class="list-title" id="certs-title">Certifications</h3>
               <ul class="entries entries-tight">
                 <li class="entry"><p class="entry-head"><span class="entry-name">OCI 2025 Certified Generative AI Professional</span><span class="entry-year">2025</span></p><p class="entry-note">Oracle</p></li>
-                <li class="entry"><p class="entry-head"><span class="entry-name">OCI 2025 Certified Data Science Professional</span><span class="entry-year">2025</span></p><p class="entry-note">Oracle</p></li>
-                <li class="entry"><p class="entry-head"><span class="entry-name">Complete Machine Learning and NLP Bootcamp, MLOps and Deployment</span><span class="entry-year">2024</span></p><p class="entry-note">Udemy</p></li>
-                <li class="entry"><p class="entry-head"><span class="entry-name">Python for Data Science</span><span class="entry-year">2024</span></p><p class="entry-note">NPTEL</p></li>
-              </ul>
+                <li class="entry"><p class="entry-head"><span class="entry-name">OCI 2025 Certified Data Science Professional</span><span class="entry-year">2025</span></p><p class="entry-note">Oracle</p></li>              </ul>
             </section>
           </div>
         </div>
@@ -824,7 +840,7 @@
     </section>
 
     <!-- ============================== CONTACT ============================== -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <section class="section section-far contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
         <h2 class="contact-title" id="contact-title">Let's talk.</h2>
         <p class="contact-lede">Hiring for an AI/ML role, or building something with voice, retrieval or agents? Send me a note.</p>
@@ -858,8 +874,8 @@
   <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
     <div class="dialog-panel">
       <div class="dialog-head">
-        <p class="kicker" data-dialog-kicker></p>
         <h2 class="dialog-title" id="dialog-title" data-dialog-title>Project</h2>
+        <p class="project-meta" data-dialog-kicker></p>
         <button class="dialog-close" type="button" data-dialog-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="sr-only">Close</span></button>
       </div>
       <section class="dialog-body" data-dialog-body tabindex="0" aria-label="Project details"></section>
