@@ -168,6 +168,22 @@
     });
   }
 
+  /* ------------------------------------------------------------- printing
+     A printout or a saved PDF should carry the details too: open every
+     "How it works" for the print, then put them back as they were. */
+
+  function initPrint() {
+    let opened = [];
+    window.addEventListener('beforeprint', () => {
+      opened = [...document.querySelectorAll('details:not([open])')];
+      opened.forEach((details) => { details.open = true; });
+    });
+    window.addEventListener('afterprint', () => {
+      opened.forEach((details) => { details.open = false; });
+      opened = [];
+    });
+  }
+
   /* -------------------------------------------------------------- the turn
      One exchange with the voice agent, drawn as a spectrogram on a time axis
      and played back at real speed: time runs left to right, frequency
@@ -562,7 +578,7 @@
 
   /* ------------------------------------------------------------------- boot */
 
-  [initHeader, initNav, initScrollSpy, initCopyButtons, initTurn]
+  [initHeader, initNav, initScrollSpy, initCopyButtons, initPrint, initTurn]
     .forEach((init) => {
       try {
         init();

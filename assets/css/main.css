@@ -38,6 +38,7 @@
   --fg-2: #bfb7ab;
   --fg-3: #958d82;
   --amber: #ffb866;
+  --caller: #e7a3bb;                 /* the caller's voice: the rose of the magma map */
 
   --font: 'Archivo', 'Archivo Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --mono: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, Menlo, monospace;
@@ -45,7 +46,7 @@
   /* One scale. The name is the only display size on the page. */
   --step--2: 0.875rem;                                      /* 14 captions, notes */
   --step--1: 0.9375rem;                                     /* 15 meta, interface */
-  --step-0: 1.0625rem;                                      /* 17 body */
+  --step-0: clamp(1.0625rem, 1rem + .25vw, 1.125rem);       /* 17–18 body */
   --step-1: 1.25rem;                                        /* 20 leads, row titles */
   --step-2: clamp(1.5rem, 1.25rem + .7vw, 1.875rem);        /* 24–30 project titles */
   --step-3: clamp(1.875rem, 1.45rem + 1.3vw, 2.5rem);       /* 30–40 section titles */
@@ -53,8 +54,8 @@
 
   --gutter: clamp(20px, 4vw, 40px);
   --maxw: 1200px;
-  --meta: 9.5rem;                                           /* the left column: dates, kinds, labels */
-  --col: 42rem;                                             /* reading column */
+  --meta: 10rem;                                            /* the left column: dates, kinds, labels */
+  --col: 38rem;                                             /* reading column: about 75 characters of body text */
   --col-gap: clamp(24px, 4vw, 64px);
   --header-h: 64px;
   --r: 10px;
@@ -167,7 +168,7 @@ button {
   padding: 10px 16px;
   border-radius: 6px;
   background: var(--amber);
-  color: #1a1206;
+  color: var(--bg);
   font-weight: 600;
   text-decoration: none;
 }
@@ -190,7 +191,7 @@ button {
 }
 .site-header[data-scrolled],
 html:not(.js) .site-header {
-  background: rgba(18, 17, 15, .9);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
   border-bottom-color: var(--line);
   -webkit-backdrop-filter: saturate(140%) blur(14px);
   backdrop-filter: saturate(140%) blur(14px);
@@ -300,7 +301,7 @@ html:not(.js) .site-header {
 
 .intro {
   grid-area: intro;
-  max-width: 34em;
+  max-width: 32em;
   margin-top: clamp(20px, 3.4vh, 32px);
   color: var(--fg);
   font-size: var(--step-1);
@@ -379,7 +380,7 @@ html:not(.js) .site-header {
 .ev-who {
   top: 0;
   left: calc(var(--at) / var(--total) * 100%);
-  color: #e7a3bb;                     /* the caller's voice: the rose of the magma map */
+  color: var(--caller);
   font-weight: 500;
 }
 .ev-alex { color: var(--amber); }
@@ -406,6 +407,16 @@ html:not(.js) .site-header {
 .ev-value { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
 .ev-key .ev-value { color: var(--amber); }
 .ev-note { color: var(--fg-3); }
+
+/* Captions, notes and stack lines are set smaller than the body, so they get
+   a shorter line: 33em is about 74 characters of Archivo at their own size
+   (its average letter is 0.44em, far narrower than the "0" that ch measures). */
+.turn-text p,
+.stack,
+.specimen figcaption,
+.shot figcaption,
+.fact-note,
+.more-body { max-width: 33em; }
 
 .turn-caption {
   display: grid;
@@ -906,9 +917,23 @@ html:not(.js) .site-header {
   .seg { forced-color-adjust: none; background: CanvasText; }
 }
 
+/* Printing, or saving as PDF: paper is white, so swap the tokens and every
+   component follows. The script opens each "How it works" while printing. */
 @media print {
-  .site-header, .turn, .replay, .copy { display: none; }
-  body { background: #fff; color: #222; }
-  h1, h2, h3, h4, strong, .lead, .intro, a { color: #000; }
-  .more-body { display: block; }
+  :root {
+    --bg: #fff;
+    --bg-2: #fff;
+    --bg-3: #eee;
+    --line: #ccc;
+    --line-2: #bbb;
+    --line-3: #888;
+    --fg: #000;
+    --fg-2: #222;
+    --fg-3: #555;
+    --amber: #000;
+    --caller: #000;
+  }
+  html, body { background: #fff; }
+  .site-header, .skip-link, .turn, .copy { display: none; }
+  .more summary::before { display: none; }
 }
