@@ -12,22 +12,16 @@
   <link rel="preload" href="/assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css">
   <style>
-    .not-found { display: grid; align-content: center; min-height: calc(100svh - var(--header-h)); padding-block: 48px 96px; }
-    .not-found h1 { font-size: var(--step-3); font-stretch: 106%; letter-spacing: -.03em; line-height: 1.05; }
-    .not-found p { max-width: 32em; margin-top: 16px; }
-    .not-found .home { margin-top: 20px; font-weight: 500; }
+    .not-found { display: grid; align-content: center; min-height: 100vh; min-height: 100svh; max-width: 40rem; margin-inline: auto; padding: 48px var(--pad) 96px; }
+    .not-found h1 { font-size: var(--step-3); font-stretch: 108%; letter-spacing: -.03em; line-height: 1.05; }
+    .not-found p { margin-top: 16px; }
   </style>
 </head>
 <body>
-  <header class="site-header" data-scrolled>
-    <div class="wrap header-inner">
-      <a class="brand" href="/">Makilesh M</a>
-    </div>
-  </header>
-  <main class="wrap not-found">
+  <main class="not-found">
     <h1>This page doesn’t exist.</h1>
-    <p>The link may be old or mistyped. Everything on this site is on the homepage: projects, experience and how to get in touch.</p>
-    <p class="home"><a href="/">Go to the homepage</a></p>
+    <p>The link may be old or mistyped. My projects, experience and contact details are all on the homepage.</p>
+    <p><a class="btn" href="/">Go to Makilesh M’s homepage</a></p>
   </main>
 </body>
 </html>

@@ -49,71 +49,10 @@
     }, 2200));
   }
 
-  /* ------------------------------------------------------------------ header */
-
-  function initHeader() {
-    const header = document.querySelector('[data-header]');
-    if (!header) return;
-    let queued = false;
-    const update = () => {
-      queued = false;
-      header.toggleAttribute('data-scrolled', window.scrollY > 8);
-    };
-    window.addEventListener('scroll', () => {
-      if (queued) return;
-      queued = true;
-      window.requestAnimationFrame(update);
-    }, { passive: true });
-    update();
-
-    // The name joins the header only once the hero's name has scrolled under it.
-    const name = document.getElementById('name');
-    if (!name || !('IntersectionObserver' in window)) {
-      header.setAttribute('data-past-name', '');
-      return;
-    }
-    new IntersectionObserver(([entry]) => {
-      // Out of view and above, i.e. scrolled under the header (never below: it's the first thing on the page).
-      header.toggleAttribute('data-past-name', !entry.isIntersecting && entry.boundingClientRect.bottom < window.innerHeight / 2);
-    }, { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` }).observe(name);
-  }
-
-  /* ------------------------------------------------------------- mobile menu */
-
-  function initNav() {
-    const toggle = document.querySelector('[data-nav-toggle]');
-    const list = document.getElementById('nav-list');
-    const nav = toggle && toggle.closest('.site-nav');
-    if (!toggle || !list || !nav) return;
-
-    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
-    const setOpen = (open) => toggle.setAttribute('aria-expanded', String(open));
-
-    toggle.addEventListener('click', () => setOpen(!isOpen()));
-    list.addEventListener('click', (event) => {
-      if (event.target.closest('a')) setOpen(false);
-    });
-    nav.addEventListener('focusout', (event) => {
-      if (isOpen() && event.relatedTarget && !nav.contains(event.relatedTarget)) setOpen(false);
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && isOpen()) {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
-    document.addEventListener('click', (event) => {
-      if (isOpen() && !nav.contains(event.target)) setOpen(false);
-    });
-    window.matchMedia('(min-width: 861px)').addEventListener('change', (event) => {
-      if (event.matches) setOpen(false);
-    });
-  }
-
   /* -------------------------------------------------------------- scroll spy */
 
   function initScrollSpy() {
-    const links = [...document.querySelectorAll('.nav-list a[href^="#"]')];
+    const links = [...document.querySelectorAll('[data-nav] a[href^="#"]')];
     const sections = links
       .map((link) => document.getElementById(link.getAttribute('href').slice(1)))
       .filter(Boolean);
@@ -188,7 +127,7 @@
      One exchange with the voice agent, drawn as a spectrogram on a time axis
      and played back at real speed: time runs left to right, frequency
      bottom to top. The caller's voice is drawn raw, in the magma colours;
-     Alex's synthesized voice is drawn as clean harmonics in amber.
+     the agent's synthesized voice is drawn as clean harmonics in amber.
 
      Every time comes from the markup: the .seg bars give when each voice is
      speaking and the .ev labels give the measured gaps, so the drawing, the
@@ -208,7 +147,7 @@
     if (!(total > 0)) return;
 
     const segments = [...figure.querySelectorAll('.seg')].map((el) => ({
-      alex: el.classList.contains('seg-alex'),
+      agent: el.classList.contains('seg-agent'),
       from: num(el, '--from'),
       to: num(el, '--to'),
     }));
@@ -270,7 +209,7 @@
     const VOWELS = [[9, 14, 27], [4, 23, 31], [4.5, 10, 26], [6.5, 20, 28], [7, 11, 26], [8.5, 19, 27]];
 
     // holdEnd: seconds before each span's end with no pauses, so a voice that
-    // is cut off (Alex at the barge-in) is visibly mid-word when it stops.
+    // is cut off (the agent at the barge-in) is visibly mid-word when it stops.
     function speak(spans, seed, pitchLow, pitchHigh, clean, holdEnd = 0) {
       const out = new Float32Array(N * H);
       const rand = seeded(seed);
@@ -377,8 +316,8 @@
       return out;
     }
 
-    const caller = speak(segments.filter((s) => !s.alex), 0x2f6b3a91, 2.45, 3.0, false);
-    const alex = speak(segments.filter((s) => s.alex), 0x51c3e7d5, 3.1, 3.6, true, 0.55);
+    const caller = speak(segments.filter((s) => !s.agent), 0x2f6b3a91, 2.45, 3.0, false);
+    const agent = speak(segments.filter((s) => s.agent), 0x51c3e7d5, 3.1, 3.6, true, 0.55);
 
     // High frequencies fade into the page at the top of the band.
     const rowFade = new Float32Array(H);
@@ -421,11 +360,11 @@
           let b = 0;
           for (let fr = f0; fr < f1; fr += 1) {
             a = Math.max(a, caller[fr * H + bin]);
-            b = Math.max(b, alex[fr * H + bin]);
+            b = Math.max(b, agent[fr * H + bin]);
           }
           const i = Math.round(toLevel(a) * 255) * 4;
           const j = Math.round(toLevel(b) * 255) * 4;
-          // Alex's voice over the caller's, where they overlap at the barge-in.
+          // the agent's voice over the caller's, where they overlap at the barge-in.
           const ab = CLEAN[j + 3] / 255;
           const aa = (MAGMA[i + 3] / 255) * (1 - ab);
           const alpha = ab + aa;
@@ -578,7 +517,7 @@
 
   /* ------------------------------------------------------------------- boot */
 
-  [initHeader, initNav, initScrollSpy, initCopyButtons, initPrint, initTurn]
+  [initScrollSpy, initCopyButtons, initPrint, initTurn]
     .forEach((init) => {
       try {
         init();

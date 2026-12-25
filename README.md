@@ -16,28 +16,27 @@ Then open <http://localhost:8000>. Opening `index.html` directly from disk also 
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole page: name and intro, the voice-agent replay, projects, experience, background, contact. All content lives here. |
+| `index.html` | The whole page: the rail (name, intro, navigation), projects, experience, background, contact. All content lives here. |
 | `assets/css/main.css` | Design tokens (colour, type scale, spacing) at the top, then components and responsive rules. |
-| `assets/js/main.js` | Progressive enhancement: the replay, scroll-spy navigation, mobile menu, the header name, copy buttons. The page is complete without it. |
+| `assets/js/main.js` | Progressive enhancement: the voice replay, the current-section marker, copy button, print. The page is complete without it. |
+| `assets/img/` | Portrait, covers for the featured projects, social card and touch icon. |
 | `assets/fonts/` | Archivo variable font (latin subset, self-hosted) and its licence. |
-| `assets/img/` | Portrait, Tab Amnesty screenshot, social card and touch icon. |
 | `404.html` | Not-found page served by GitHub Pages. |
-| `resume.pdf` | Résumé linked from the header and the contact section. |
+| `resume.pdf` | Résumé linked from the rail and the contact section. |
 
 ## Editing content
 
-- **Write-ups.** The four featured projects are `article.entry.feature` blocks: what it does, one real example or screenshot, the hardest problem, the results in sentences, then a "How it works" `<details>` with the full notes.
-- **Other projects.** One `li.row` each. A row whose year matches the row above gets `row-year-same`, so the year prints once per run of rows.
-- **The replay.** The figure under the intro draws one turn with the voice agent. Every time in it comes from the markup: `--from`/`--to` on each `.seg` (when a voice speaks) and on each `.ev-gap` (the measured gaps), and `--at` on the speaker labels. Change a number there and the drawing, the brackets and the no-script fallback all follow.
-- **Numbers.** Every figure on the page comes from the linked repository's README, tests or evaluation notes, and the replay's gaps come from the voice engine's measured results. Keep it that way when updating them.
-- **Social card.** `assets/img/og-image.jpg` (1200 × 630) is rendered from the same figure, drawn still. If the name line or the timings change, re-render it so link previews match.
+- **Featured projects.** Each is an `article.project`: a `figure` with the cover and its caption, a `.project-head` (title, kind, links), a `.project-body`, and a "How it works" `<details>` for the full notes. Add `project-wide` for one that takes the full width.
+- **Screenshots.** Every screenshot is the project's real interface running on sample data, taken at 2x. Projects with no interface show real output instead: the discharge draft is its compiler's Markdown for an invented patient, and Last Day's table is its server's scan and plan for a made-up organization. Say what the data is in the caption. Half-width covers are captured about 470 px wide so the text stays readable. Full-width ones have a second, narrow capture (`*-narrow.webp`) for phones.
+- **Cover colours.** `--evra`, `--redline` and `--tab` in `main.css` are taken from the product on that cover; projects without a look of their own get a chosen colour.
+- **Other projects.** One `li.row` each: title, year, link, one or two sentences, details.
+- **The voice replay.** Every time in it comes from the markup: `--from`/`--to` on each `.seg` (when a voice speaks) and `.ev-gap` (the measured gaps), and `--at` on the speaker labels. Change a number there and the drawing, the brackets and the no-script fallback all follow.
+- **Numbers.** Every figure comes from the linked repository's README, tests or evaluation notes, or from the résumé. Keep it that way when updating them.
 
 ## Design notes
 
-- **A person, then the proof.** The name is the headline, with a photo and a two-sentence intro. The one moving thing is evidence: a real-speed replay of one measured turn with the voice agent, in which the speech is drawn and the gaps are measured.
-- **Palette:** warm, low-saturation neutrals with off-white text. Amber `#FFB866` marks links in use, measured results and the agent's voice; the caller's voice uses the magma colour map, and those colours appear only in the figure.
-- **Type** is Archivo throughout, on one scale from a 14 px caption to the name, the only display size on the page. Headings use its slightly wider widths; body text stays at normal width.
-- **One grid below the hero:** a narrow left column for dates, kinds and labels, and a reading column of about 42 rem for everything else, so projects, roles and background line up the same way.
-- **The replay** is a canvas of crisp, square cells, 40 rows tall, that plays once when it comes into view and pauses offscreen. Under reduced motion, and without script, it shows the whole turn at once.
+- **Who stays, work moves.** On wide windows the rail keeps the name, contact and navigation on screen while the projects scroll. Under 940 px it dissolves, the intro scrolls away and the navigation sticks to the top.
+- **The work supplies the colour.** The page is warm dark neutrals; amber marks the current section and the voice agent's measured results.
+- **One moving thing.** The voice replay plays once, at real speed, when it comes into view. Under reduced motion, and without script, it is shown whole.
 
 Archivo is licensed under the SIL Open Font License 1.1 (see `assets/fonts/OFL.txt`).

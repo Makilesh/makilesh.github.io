@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Makilesh M | AI/ML engineer building voice agents and RAG</title>
-  <meta name="description" content="Makilesh M is an AI/ML engineer in Bangalore who builds voice agents and retrieval systems, including Redline, Evra and a full-duplex voice agent, each with the tests and measurements behind it.">
+  <meta name="description" content="Makilesh M is an AI/ML engineer in Bangalore who builds voice agents and retrieval systems, including Evra, Redline and a full-duplex voice agent.">
   <link rel="canonical" href="https://makilesh.github.io/">
   <meta name="author" content="Makilesh M">
   <meta name="theme-color" content="#12110f">
@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://makilesh.github.io/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Makilesh M, AI/ML engineer in Bangalore, with a portrait and a replay of one turn with the voice agent Alex: the caller speaks, Alex answers 0.25 seconds after the final transcript and stops 0.24 seconds after the caller cuts in.">
+  <meta property="og:image:alt" content="Makilesh M, AI/ML engineer in Bangalore, beside the Evra meeting notes app.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Makilesh M, AI/ML engineer">
   <meta name="twitter:description" content="Voice agents and retrieval systems, with the tests and measurements behind them.">
@@ -47,555 +47,530 @@
   }
   </script>
 </head>
-<body>
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  </svg>
-
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header" data-header>
-    <div class="wrap header-inner">
-      <a class="brand" href="#top">Makilesh M</a>
-      <nav class="site-nav" aria-label="Primary">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" data-nav-toggle>
-          <span class="nav-toggle-bars" aria-hidden="true"></span>
-          <span class="nav-toggle-label">Menu</span>
-        </button>
-        <ul class="nav-list" id="nav-list">
+  <div class="layout">
+    <!-- The rail stays on screen on wide windows. On narrow ones it dissolves
+         (display: contents), so the intro scrolls away and the nav sticks. -->
+    <div class="rail">
+      <header class="who">
+        <img class="portrait" src="assets/img/portrait.webp" width="400" height="500" decoding="async" alt="Makilesh M in a dark suit, standing outdoors at night.">
+        <h1 class="name">Makilesh M</h1>
+        <p class="role">AI/ML engineer, Bangalore</p>
+        <p class="intro">I build voice agents and retrieval systems, most recently at Ivorah. I care most about what makes people trust them: grounding, refusals, latency and tests.</p>
+        <p class="actions">
+          <a class="btn btn-main" href="mailto:makilesh24225@gmail.com">Email me</a>
+          <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+        </p>
+      </header>
+
+      <nav class="nav" aria-label="Primary">
+        <ul data-nav>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#background">Background</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
-      <a class="header-cta" href="resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a>
-    </div>
-  </header>
 
-  <main id="main">
-    <!-- ============================== HERO ============================== -->
-    <section class="hero" id="top" aria-labelledby="name">
-      <div class="wrap hero-grid">
-        <h1 class="name" id="name">Makilesh M</h1>
-        <img class="portrait" src="assets/img/portrait.webp" width="400" height="500" decoding="async" alt="Makilesh M in a dark suit, standing outdoors at night.">
-        <p class="intro">I’m an AI engineer in Bangalore. I build voice agents and retrieval systems, most recently at Ivorah, and I care most about the parts that decide whether people can trust them: grounding, refusals, latency and tests.</p>
-        <ul class="hero-links" aria-label="Contact and profiles">
-          <li><a href="mailto:makilesh24225@gmail.com">makilesh24225@gmail.com</a></li>
+      <nav class="elsewhere" aria-label="Profiles">
+        <ul>
           <li><a href="https://github.com/Makilesh" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
           <li><a href="https://www.linkedin.com/in/makilesh/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://leetcode.com/u/makilesh/" target="_blank" rel="noopener">LeetCode<span class="sr-only"> (opens in a new tab)</span></a></li>
         </ul>
-      </div>
+      </nav>
+    </div>
 
-      <!-- One turn with the voice agent, drawn to scale. Times are seconds on
-           one axis: the gaps between --from and --to are measured in the voice
-           engine's tests; the lengths of the speech itself are illustrative. -->
-      <figure class="wrap turn" data-turn style="--total: 6.8" aria-labelledby="turn-caption">
-        <div class="turn-plot">
-          <ol class="turn-events">
-            <li class="ev ev-who" style="--at: .15">Caller</li>
-            <li class="ev ev-gap" style="--from: 2; --to: 2.85" data-align="end"><span class="ev-label"><span class="ev-value">0.8–0.9&nbsp;s</span> <span class="ev-note">to final transcript</span></span></li>
-            <li class="ev ev-gap ev-key" style="--from: 2.85; --to: 3.1"><span class="ev-label"><span class="ev-value">0.25&nbsp;s</span> <span class="ev-note">to first audio</span></span></li>
-            <li class="ev ev-who ev-alex" style="--at: 3.1">Alex</li>
-            <li class="ev ev-who" style="--at: 5.3">Caller<span class="ev-who-more"> cuts in</span></li>
-            <li class="ev ev-gap ev-key" style="--from: 5.3; --to: 5.54"><span class="ev-label"><span class="ev-value">0.24&nbsp;s</span> <span class="ev-note">to stop</span></span></li>
-          </ol>
-          <div class="turn-band" aria-hidden="true">
-            <span class="seg" style="--from: .15; --to: 2"></span>
-            <span class="seg seg-alex" style="--from: 3.1; --to: 5.54"></span>
-            <span class="seg" style="--from: 5.3; --to: 6.5"></span>
-            <canvas class="turn-canvas"></canvas>
-          </div>
-        </div>
-        <figcaption class="turn-caption" id="turn-caption">
-          <div class="turn-text">
-            <p>One turn with Alex, <a href="#voice-agent">the voice agent I built for Shamla Tech</a>, replayed at real speed. Once the caller stops, Alex takes 0.8–0.9&nbsp;s to be sure they’ve finished and to get the final transcript, then 0.25&nbsp;s to start answering. When the caller cuts in, Alex stops 0.24&nbsp;s later.</p>
-            <p class="turn-note">Measured on an RTX laptop GPU with synthetic callers and a mock LLM that answers instantly, so a real model’s time to first token adds to the 0.25&nbsp;s. The 0.24&nbsp;s is with a headset (0.3&nbsp;s on speakers). The speech is drawn, not recorded.</p>
-          </div>
-          <button class="replay" type="button" data-replay hidden>Replay</button>
-        </figcaption>
-      </figure>
-    </section>
-
+    <main id="main">
     <!-- ============================== PROJECTS ============================== -->
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="wrap">
-        <h2 class="section-title" id="projects-title">Projects</h2>
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 class="sr-only" id="projects-title">Projects</h2>
+      <div class="projects">
 
-        <!-- Voice agent -->
-        <article class="entry feature" id="voice-agent" aria-labelledby="voice-agent-title">
-          <div class="entry-meta">
-            <p>2025 to 2026</p>
-            <p>Voice AI</p>
+        <!-- Evra -->
+        <article class="project project-wide" id="evra" aria-labelledby="evra-title">
+            <figure>
+              <div class="cover cover-evra"><picture><source media="(max-width: 640px)" srcset="assets/img/evra-narrow.webp" width="1014" height="1200"><img src="assets/img/evra.webp" width="1680" height="1186" decoding="async" alt="Evra showing a meeting note. Each point on the left is joined by a timestamp to the transcript line it came from on the right, and a stamp reads: written on this PC, 6 points checked against the transcript."></picture></div>
+              <figcaption>Evra’s note page, with a made-up call.</figcaption>
+            </figure>
+          <div class="project-head">
+            <h3 class="project-title" id="evra-title">Evra</h3>
+            <p class="project-meta">Meeting notes, 2026</p>
+            <p class="links"><a href="https://github.com/Makilesh/Evra" target="_blank" rel="noopener">Code<span class="sr-only"> for Evra on GitHub (opens in a new tab)</span></a></p>
           </div>
-          <div class="entry-body">
-            <h3 class="feature-title" id="voice-agent-title">Full-duplex voice agent</h3>
-            <p class="lead">Alex answers callers’ questions about Shamla Tech’s services and steers interested callers toward a consultation. It keeps listening while it talks, so a caller can interrupt it the way they would a person.</p>
-            <p><strong class="run-in">The hard part is its own voice.</strong> Through open speakers the microphone hears Alex too, so a caller only counts as interrupting when the mic is clearly louder than Alex’s echo, and text rules strip Alex’s words from what the mic picked up. In a simulated room, WebRTC’s echo canceller, the textbook fix, got 3 of 6 transcripts right through speakers against 6 of 6 for the rules, so it ships switched off.</p>
-            <p>The replay at the top of this page uses its measured timings: Alex starts speaking <strong>0.25&nbsp;s</strong> after the final transcript with an instant mock LLM, and stops <strong>0.24&nbsp;s</strong> after a caller cuts in on a headset. <strong>22 of 24</strong> test clips were transcribed correctly, and a memory leak in Kokoro’s threading that cost 3 to 16&nbsp;MB per reply was found and fixed.</p>
-            <p class="stack"><span class="stack-label">Built with</span> RealtimeSTT, faster-whisper, Silero VAD, Kokoro, Groq, Gemini, Ollama</p>
-            <p class="entry-links"><a href="https://github.com/Makilesh/voice_engine_MVP" target="_blank" rel="noopener">Code on GitHub<span class="sr-only"> for the voice agent (opens in a new tab)</span></a></p>
+          <div class="project-body">
+            <p class="lead">A Windows app that records a call, transcribes it on your PC and writes notes in which every point cites the transcript.</p>
+            <p>A point that can’t be checked doesn’t make it into the notes: its numbers and names have to appear in the lines it cites. No bot joins the call, and your meetings never leave the computer.</p>
+            <p>Speech recognition runs about <strong>30 times faster</strong> than real time on the CPU, and the notes are ready <strong>37&nbsp;s</strong> after a 3-minute call ends.</p>
             <details class="more">
-              <summary>How it works</summary>
+              <summary>How it works<span class="sr-only">: Evra</span></summary>
               <div class="more-body">
-                <ul>
-                  <li>RealtimeSTT handles voice activity detection (Silero and WebRTC), with Whisper tiny.en for live text and base.en for the final transcript.</li>
-                  <li>LLM providers are tried in order within a per-reply time budget (10&nbsp;s by default). If none answers, the agent says a short apology instead of going silent.</li>
-                  <li>Replies stream into Kokoro sentence by sentence, so speech starts after the first sentence.</li>
-                  <li>Barge-in: the mic level and the live text are watched while Alex speaks. WebRTC echo cancellation is available as an option; a headset avoids the echo problem entirely.</li>
-                </ul>
-                <h4>Results</h4>
-                <ul>
-                  <li>0.23 to 0.25&nbsp;s from the final transcript to the first spoken audio with an instant LLM (0.45 to 0.55&nbsp;s on CPU only).</li>
-                  <li>0.8 to 0.9&nbsp;s from the caller stopping to the transcript being ready, most of it end-of-turn detection.</li>
-                  <li>0.24&nbsp;s with a headset and 0.3&nbsp;s on speakers from the caller starting to talk to the agent stopping.</li>
-                  <li>1.5&nbsp;s to a streamed reply with a cloud-like LLM (0.5&nbsp;s to first token, 100 tokens/s).</li>
-                  <li>22 of 24 test clips transcribed correctly.</li>
-                </ul>
-                <p class="note">Measured with synthetic callers fed in real time and a mock LLM endpoint on an RTX 5070 Ti laptop GPU. The engine started as an internship project and has been rebuilt twice, most recently with tests and CI.</p>
+              <p class="stack"><span class="stack-label">Built with</span> Python, sherpa-onnx, Parakeet, Silero VAD, Ollama, SQLite, pywebview, React, TypeScript, Vite</p>
+              <ul>
+              <li>Two-channel capture: your microphone is recorded as “You” and the computer’s output as “Them” through WASAPI loopback, so it works with Meet, Teams and Zoom without a bot joining the call.</li>
+              <li>Speech recognition runs on CPU with Parakeet TDT 0.6B v3 through sherpa-onnx and Silero VAD. Speech workers run in separate processes, so a model crash never stops a recording.</li>
+              <li>Citation checking uses qwen3-embedding for the meaning match, with the threshold calibrated on mismatched pairs.</li>
+              <li>Questions across meetings get cited answers, or “Not discussed in this meeting.”</li>
+              <li>Model choices come from bake-off scripts that compare local models on fixed cases, with the results recorded in the repo.</li>
+              <li>Private by design: no network listener, Ollama reached on loopback only, and Ollama’s cloud models refused.</li>
+              </ul>
+              <h4>Results</h4>
+              <ul>
+              <li>Speech recognition about 30 times faster than real time on the development machine.</li>
+              <li>Notes ready 37&nbsp;s after Stop on a 3-minute call. The assistant lists meetings in about 3&nbsp;s and answers topic questions in about 9&nbsp;s (32&nbsp;GB RAM, 12&nbsp;GB RTX laptop GPU).</li>
+              <li>The assistant is measured against a fixed set of 60 questions.</li>
+              </ul>
+              <p class="note">CI on Windows runs ruff, mypy, pytest, the frontend tests, a dependency licence gate and gitleaks. It runs from source today; installers are still to come. Source-available under FSL-1.1, converting to Apache-2.0 after two years.</p>
               </div>
             </details>
           </div>
         </article>
 
         <!-- Redline -->
-        <article class="entry feature" id="redline" aria-labelledby="redline-title">
-          <div class="entry-meta">
-            <p>2026</p>
-            <p>M<span class="amp">&amp;</span>A due diligence</p>
-          </div>
-          <div class="entry-body">
-            <h3 class="feature-title" id="redline-title">Redline</h3>
-            <p class="lead">Ask a deal’s data room a question and get an answer whose every figure is checked against its source. When the documents don’t say, Redline says so instead of guessing.</p>
-            <figure class="specimen">
-              <div class="exchange">
-                <p class="ask"><span class="speaker">Q</span>What is the Section 280G excise tax exposure and which executives trigger it?</p>
-                <div class="answer">
-                  <span class="speaker">A</span>
-                  <p><strong>Total potential Section 280G excise tax exposure: $2.4 million.</strong> Executives triggering excess parachute payments: Marsh (CEO), Wu and Chen.</p>
-                  <p>Marsh, Wu and Chen are expected to exceed the Section 280G safe harbour threshold, exposing the Company to a 20% excise tax and the loss of the corresponding corporate tax deduction <cite class="source">employment_and_retention_agreements.txt, Section 280G</cite>. The Company has not obtained a shareholder cleansing vote…</p>
-                </div>
-              </div>
-              <figcaption>From the project’s README, over its synthetic sample data room. No single passage says all of this: the question is split up before retrieval, and each figure is found in the source text before the answer is shown.</figcaption>
+        <article class="project project-wide" id="redline" aria-labelledby="redline-title">
+            <figure>
+              <div class="cover cover-redline"><picture><source media="(max-width: 640px)" srcset="assets/img/redline-narrow.webp" width="940" height="1300"><img src="assets/img/redline.webp" width="1680" height="1138" loading="lazy" decoding="async" alt="Redline answering a question about Section 280G excise tax exposure. The answer gives $2.4 million with numbered citations, and a banner warns that some statements could not be matched to a source."></picture></div>
+              <figcaption>A recorded test answer over a synthetic deal, replayed in the app. The banner is its own check, flagging what it couldn’t match.</figcaption>
             </figure>
-            <p><strong class="run-in">It once manufactured a wrong number and then certified it.</strong> Under a “($ in millions, except per share)” caption, the table converter scaled every cell, so EPS 2.74 was indexed as 2,740,000, and the grounding check, finding that string in the source, passed it. Both sides of the bug are now pinned by tests on generated statements with hand-computed values.</p>
-            <p>On the repo’s golden set of 41 questions over 9 documents it answered <strong>34 of 35</strong> answerable questions with 88.0% mean fact recall, and fabricated nothing on <strong>all 6</strong> unanswerable controls. About 2,000 offline tests run in CI.</p>
-            <p class="stack"><span class="stack-label">Built with</span> LangGraph, Qdrant, bge-m3, BM25, FastAPI, Postgres, LiteLLM, Gemini, Ollama, Next.js, Docker</p>
-            <p class="entry-links">
-              <!-- Live demo hidden until the Vercel frontend points at the deployed API (it currently calls localhost:8000):
-              <a href="https://redline-silk-nine.vercel.app" target="_blank" rel="noopener">Live demo<span class="sr-only"> of Redline (opens in a new tab)</span></a>
-              -->
-              <a href="https://github.com/Makilesh/redline-diligence" target="_blank" rel="noopener">Code on GitHub<span class="sr-only"> for Redline (opens in a new tab)</span></a>
-            </p>
+          <div class="project-head">
+            <h3 class="project-title" id="redline-title">Redline</h3>
+            <p class="project-meta">M<span class="amp">&amp;</span>A due diligence, 2026</p>
+            <p class="links"><a href="https://github.com/Makilesh/redline-diligence" target="_blank" rel="noopener">Code<span class="sr-only"> for Redline on GitHub (opens in a new tab)</span></a></p>
+          </div>
+          <div class="project-body">
+            <p class="lead">Ask a deal’s documents a question. Every figure in the answer is checked against its source, and when the documents don’t say, neither does Redline.</p>
+            <p>It answered <strong>34 of 35</strong> answerable test questions and made nothing up on <strong>all 6</strong> that had no answer.</p>
             <details class="more">
-              <summary>How it works</summary>
+              <summary>How it works<span class="sr-only">: Redline</span></summary>
               <div class="more-body">
-                <ul>
-                  <li>Ingests PDF, DOCX, XLSX, PPTX and TXT. Tables are stored four ways, and every representation prints each cell exactly as the document states it. Tables that continue across pages are stitched back together.</li>
-                  <li>Hybrid retrieval: BAAI bge-m3 dense vectors and BM25 in one Qdrant store, fused with Reciprocal Rank Fusion and reranked by bge-reranker-v2-m3. Multi-fact questions are decomposed and retrieved separately.</li>
-                  <li>A LangGraph state graph with Postgres checkpoints moves each question through query analysis, retrieval, a financial verifier, quality assessment, rewriting, synthesis and hallucination validation. Weak evidence triggers up to 2 query rewrites, then a refusal.</li>
-                  <li>Verification runs in order of cost: every figure is grounded deterministically, claims go through a local NLI model (FactCG-DeBERTa on GPU, a smaller DeBERTa on CPU), and an LLM judge sees only the claims neither step could decide.</li>
-                  <li>The financial verifier flags the same metric reported differently across sources, and a deterministic tie-out report checks figures across the data room.</li>
-                  <li>Gemini through LiteLLM with key rotation, and a local Ollama Qwen2.5-14B as the last fallback.</li>
-                </ul>
-                <h4>Evaluation</h4>
-                <ul>
-                  <li>Golden set: 41 questions over 9 documents, 35 answerable (10 of them multi-hop) and 6 unanswerable controls.</li>
-                  <li>Latest end-to-end run: 41/41 completed, 34/35 answerable questions answered, 6/6 controls with nothing fabricated, mean fact recall 88.0%. Recall moves with the synthesis model; earlier runs scored 62.1 to 86.6%.</li>
-                  <li>Retrieval: 98.1% fact coverage in the final context, at 194&nbsp;ms p50 and 553&nbsp;ms p95.</li>
-                  <li>Query guard: 0 false blocks on 124 genuine questions.</li>
-                </ul>
-                <p class="note">Next.js frontend on Vercel; the API, Qdrant and Postgres on a single Linux VM behind Caddy. About 2,000 offline tests run in CI, alongside dependency audits.</p>
+              <p>It once manufactured a wrong number and then certified it. Under a “($ in millions, except per share)” caption the table converter scaled every cell, so EPS 2.74 was indexed as 2,740,000, and the grounding check, finding that string in the source, passed it. Both sides of the bug are now pinned by tests.</p><p class="stack"><span class="stack-label">Built with</span> LangGraph, Qdrant, bge-m3, BM25, FastAPI, Postgres, LiteLLM, Gemini, Ollama, Next.js, Docker</p>
+              <ul>
+              <li>Ingests PDF, DOCX, XLSX, PPTX and TXT. Tables are stored four ways, and every representation prints each cell exactly as the document states it. Tables that continue across pages are stitched back together.</li>
+              <li>Hybrid retrieval: BAAI bge-m3 dense vectors and BM25 in one Qdrant store, fused with Reciprocal Rank Fusion and reranked by bge-reranker-v2-m3. Multi-fact questions are decomposed and retrieved separately.</li>
+              <li>A LangGraph state graph with Postgres checkpoints moves each question through query analysis, retrieval, a financial verifier, quality assessment, rewriting, synthesis and hallucination validation. Weak evidence triggers up to 2 query rewrites, then a refusal.</li>
+              <li>Verification runs in order of cost: every figure is grounded deterministically, claims go through a local NLI model (FactCG-DeBERTa on GPU, a smaller DeBERTa on CPU), and an LLM judge sees only the claims neither step could decide.</li>
+              <li>The financial verifier flags the same metric reported differently across sources, and a deterministic tie-out report checks figures across the data room.</li>
+              <li>Gemini through LiteLLM with key rotation, and a local Ollama Qwen2.5-14B as the last fallback.</li>
+              </ul>
+              <h4>Evaluation</h4>
+              <ul>
+              <li>Golden set: 41 questions over 9 documents, 35 answerable (10 of them multi-hop) and 6 unanswerable controls.</li>
+              <li>Latest end-to-end run: 41/41 completed, 34/35 answerable questions answered, 6/6 controls with nothing fabricated, mean fact recall 88.0%. Recall moves with the synthesis model; earlier runs scored 62.1 to 86.6%.</li>
+              <li>Retrieval: 98.1% fact coverage in the final context, at 194&nbsp;ms p50 and 553&nbsp;ms p95.</li>
+              <li>Query guard: 0 false blocks on 124 genuine questions.</li>
+              </ul>
+              <p class="note">Next.js frontend on Vercel; the API, Qdrant and Postgres on a single Linux VM behind Caddy. About 2,000 offline tests run in CI, alongside dependency audits.</p>
               </div>
             </details>
           </div>
         </article>
 
-        <!-- Evra -->
-        <article class="entry feature" id="evra" aria-labelledby="evra-title">
-          <div class="entry-meta">
-            <p>2026</p>
-            <p>Meeting notes</p>
+        <!-- Voice Engine. The cover draws one turn to scale. Times are seconds on
+             one axis: the gaps between "from" and "to" are measured in the voice
+             engine's tests; the lengths of the speech itself are illustrative. -->
+        <article class="project project-wide" id="voice-agent" aria-labelledby="voice-agent-title">
+          <figure class="turn" data-turn style="--total: 6.8" aria-labelledby="turn-caption">
+            <div class="cover cover-voice">
+              <p class="cover-title" aria-hidden="true">Voice Engine</p>
+              <div class="turn-plot">
+          <ol class="turn-events">
+          <li class="ev ev-who" style="--at: .15">Caller</li>
+          <li class="ev ev-gap" style="--from: 2; --to: 2.85" data-align="end"><span class="ev-label"><span class="ev-value">0.8–0.9&nbsp;s</span> <span class="ev-note">to final transcript</span></span></li>
+          <li class="ev ev-gap ev-key" style="--from: 2.85; --to: 3.1"><span class="ev-label"><span class="ev-value">0.25&nbsp;s</span> <span class="ev-note">to first audio</span></span></li>
+          <li class="ev ev-who ev-agent" style="--at: 3.1">Agent</li>
+          <li class="ev ev-who" style="--at: 5.3">Caller<span class="ev-who-more"> cuts in</span></li>
+          <li class="ev ev-gap ev-key" style="--from: 5.3; --to: 5.54"><span class="ev-label"><span class="ev-value">0.24&nbsp;s</span> <span class="ev-note">to stop</span></span></li>
+        </ol>
+        <div class="turn-band" aria-hidden="true">
+          <span class="seg" style="--from: .15; --to: 2"></span>
+          <span class="seg seg-agent" style="--from: 3.1; --to: 5.54"></span>
+          <span class="seg" style="--from: 5.3; --to: 6.5"></span>
+          <canvas class="turn-canvas"></canvas>
+        </div>
+      </div>
+            </div>
+            <figcaption><span id="turn-caption">One turn of a call, replayed at real speed. The gaps are measured; the speech is drawn.</span> <button class="replay" type="button" data-replay hidden>Replay</button></figcaption>
+          </figure>
+          <div class="project-head">
+            <h3 class="project-title" id="voice-agent-title">Voice Engine</h3>
+            <p class="project-meta">Voice agent, 2025</p>
+            <p class="links"><a href="https://github.com/Makilesh/voice_engine_MVP" target="_blank" rel="noopener">Code<span class="sr-only"> for Voice Engine on GitHub (opens in a new tab)</span></a></p>
           </div>
-          <div class="entry-body">
-            <h3 class="feature-title" id="evra-title">Evra</h3>
-            <p class="lead">A Windows app that records your microphone and the call audio, transcribes on your PC and writes meeting notes in which every point cites the transcript. Nothing leaves your computer. It’s also the core of Iva’s meeting assistant, which I built at Ivorah.</p>
-            <p><strong class="run-in">A point that can’t be checked doesn’t make it into the notes.</strong> Each point has to cite transcript lines that share its words or, failing that, its meaning, with a threshold calibrated so that at most 2% of mismatched pairs pass. Its numbers and names must appear in the cited lines, and anything unsupported is dropped.</p>
-            <p>Speech recognition runs about <strong>30 times faster</strong> than real time on CPU, notes are ready <strong>37&nbsp;s</strong> after Stop on a 3-minute call, and reusing 98% of the prompt from cache cut the first answer from 16.6&nbsp;s to <strong>2.1&nbsp;s</strong>.</p>
-            <p class="stack"><span class="stack-label">Built with</span> Python, sherpa-onnx, Parakeet, Silero VAD, Ollama, SQLite, pywebview, React, TypeScript, Vite, GitHub Actions</p>
-            <p class="entry-links"><a href="https://github.com/Makilesh/Evra" target="_blank" rel="noopener">Code on GitHub<span class="sr-only"> for Evra (opens in a new tab)</span></a></p>
+          <div class="project-body">
+            <p class="lead">A voice agent that keeps listening while it talks, so a caller can cut in the way they would with a person.</p>
+            <p>It starts speaking <strong>0.25&nbsp;s</strong> after the final transcript and stops <strong>0.24&nbsp;s</strong> after the caller cuts in on a headset. The first figure was timed with a mock LLM that answers instantly, so a real model’s first token adds to it.</p>
+            <p>The hard part is its own voice. Through open speakers the microphone hears the agent too, so a caller only counts as interrupting when the mic is clearly louder than the echo.</p>
             <details class="more">
-              <summary>How it works</summary>
+              <summary>How it works<span class="sr-only">: Voice Engine</span></summary>
               <div class="more-body">
-                <ul>
-                  <li>Two-channel capture: your microphone is recorded as “You” and the computer’s output as “Them” through WASAPI loopback, so it works with Meet, Teams and Zoom without a bot joining the call.</li>
-                  <li>Speech recognition runs on CPU with Parakeet TDT 0.6B v3 through sherpa-onnx and Silero VAD. Speech workers run in separate processes, so a model crash never stops a recording.</li>
-                  <li>Citation checking uses qwen3-embedding for the meaning match, with the threshold calibrated on mismatched pairs.</li>
-                  <li>Questions across meetings get cited answers, or “Not discussed in this meeting.”</li>
-                  <li>Model choices come from bake-off scripts that compare local models on fixed cases, with the results recorded in the repo.</li>
-                  <li>Private by design: no network listener, Ollama reached on loopback only, and Ollama’s cloud models refused.</li>
-                </ul>
-                <h4>Results</h4>
-                <ul>
-                  <li>Speech recognition about 30 times faster than real time on the development machine.</li>
-                  <li>Notes ready 37&nbsp;s after Stop on a 3-minute call. The assistant lists meetings in about 3&nbsp;s and answers topic questions in about 9&nbsp;s (32&nbsp;GB RAM, 12&nbsp;GB RTX laptop GPU).</li>
-                  <li>The assistant is measured against a fixed set of 60 questions.</li>
-                </ul>
-                <p class="note">CI on Windows runs ruff, mypy, pytest, the frontend tests, a dependency licence gate and gitleaks. It runs from source today; installers are still to come. Source-available under FSL-1.1, converting to Apache-2.0 after two years.</p>
+              <p class="stack"><span class="stack-label">Built with</span> RealtimeSTT, faster-whisper, Silero VAD, Kokoro, Groq, Gemini, Ollama</p>
+              <ul>
+              <li>RealtimeSTT handles voice activity detection (Silero and WebRTC), with Whisper tiny.en for live text and base.en for the final transcript.</li>
+              <li>LLM providers are tried in order within a per-reply time budget (10&nbsp;s by default). If none answers, the agent says a short apology instead of going silent.</li>
+              <li>Replies stream into Kokoro sentence by sentence, so speech starts after the first sentence.</li>
+              <li>Barge-in: the mic level and the live text are watched while the agent speaks. WebRTC echo cancellation is available as an option; a headset avoids the echo problem entirely.</li>
+              </ul>
+              <h4>Results</h4>
+              <ul>
+              <li>0.23 to 0.25&nbsp;s from the final transcript to the first spoken audio with an instant LLM (0.45 to 0.55&nbsp;s on CPU only).</li>
+              <li>0.8 to 0.9&nbsp;s from the caller stopping to the transcript being ready, most of it end-of-turn detection.</li>
+              <li>0.24&nbsp;s with a headset and 0.3&nbsp;s on speakers from the caller starting to talk to the agent stopping.</li>
+              <li>1.5&nbsp;s to a streamed reply with a cloud-like LLM (0.5&nbsp;s to first token, 100 tokens/s).</li>
+              <li>22 of 24 test clips transcribed correctly.</li>
+              </ul>
+              <p class="note">Measured with synthetic callers fed in real time and a mock LLM endpoint on an RTX 5070 Ti laptop GPU. The engine started as an internship project and has been rebuilt twice, most recently with tests and CI.</p>
               </div>
             </details>
           </div>
         </article>
 
         <!-- Tab Amnesty -->
-        <article class="entry feature" id="tab-amnesty" aria-labelledby="tab-amnesty-title">
-          <div class="entry-meta">
-            <p>2026</p>
-            <p>Browser extension</p>
-          </div>
-          <div class="entry-body">
-            <h3 class="feature-title" id="tab-amnesty-title">Tab Amnesty</h3>
-            <p class="lead">Groups your open tabs by what you were doing and puts a whole project away in one click, searchable and back in one click. Everything stays on your computer.</p>
-            <figure class="shot">
-              <img src="assets/img/tab-amnesty-groups.webp" width="766" height="682" loading="lazy" decoding="async" alt="Tab Amnesty’s page in dark mode: open tabs grouped as asyncio and kubectl rollout, each group with one Archive and close button.">
+        <article class="project" id="tab-amnesty" aria-labelledby="tab-amnesty-title">
+            <figure>
+              <div class="cover cover-tab"><img src="assets/img/tab-amnesty.webp" width="940" height="1300" loading="lazy" decoding="async" alt="Tab Amnesty’s page: five open tabs grouped as asyncio and more as kubectl rollout, each group with one Archive and close button."></div>
+              <figcaption>Tab Amnesty’s page, with sample tabs.</figcaption>
             </figure>
-            <p><strong class="run-in">Designed with ADHD in mind:</strong> no counts or streaks, and nothing closes without a click. Tabs are clustered with Louvain over which tab opened which, timing, co-activation and page text, and Chrome’s on-device Gemini Nano names each group.</p>
-            <p>Released as v0.3.0 for Chrome, Edge and Brave. How well the grouping works is still being measured, so there’s no accuracy figure here yet.</p>
-            <p class="stack"><span class="stack-label">Built with</span> TypeScript, Manifest V3, graphology, IndexedDB, Gemini Nano, Vitest, Puppeteer</p>
-            <p class="entry-links">
-              <a href="https://github.com/Makilesh/Chrome_tab_amnesty/releases" target="_blank" rel="noopener">Download v0.3.0<span class="sr-only"> of Tab Amnesty from GitHub releases (opens in a new tab)</span></a>
-              <a href="https://github.com/Makilesh/Chrome_tab_amnesty" target="_blank" rel="noopener">Code on GitHub<span class="sr-only"> for Tab Amnesty (opens in a new tab)</span></a>
-            </p>
+          <div class="project-head">
+            <h3 class="project-title" id="tab-amnesty-title">Tab Amnesty</h3>
+            <p class="project-meta">Browser extension, 2026</p>
+            <p class="links"><a href="https://github.com/Makilesh/Chrome_tab_amnesty/releases" target="_blank" rel="noopener">Download<span class="sr-only"> Tab Amnesty from GitHub releases (opens in a new tab)</span></a><a href="https://github.com/Makilesh/Chrome_tab_amnesty" target="_blank" rel="noopener">Code<span class="sr-only"> for Tab Amnesty on GitHub (opens in a new tab)</span></a></p>
+          </div>
+          <div class="project-body">
+            <p class="lead">Groups your open tabs by what you were doing and puts a whole project away in one click, searchable and easy to bring back.</p>
+            <p>It’s designed with ADHD in mind: no counts or streaks, and nothing closes without a click. Everything stays on your computer.</p>
             <details class="more">
-              <summary>How it works</summary>
+              <summary>How it works<span class="sr-only">: Tab Amnesty</span></summary>
               <div class="more-body">
-                <ul>
-                  <li>Tabs are clustered with a deterministic Louvain algorithm over lineage (which tab opened which), timing, co-activation, position in the tab strip and page text.</li>
-                  <li>Group names come from Chrome’s built-in Summarizer API, running Gemini Nano on device in an offscreen document, with page titles as the fallback.</li>
-                  <li>A Python harness mirrors the clusterer and scores it with ARI and pairwise precision, recall and F1, including per-signal ablations and a TypeScript-to-Python parity check (ARI of at least 0.98).</li>
-                  <li>Private by default: nothing is recorded until you press Start, incognito is excluded, and mail, chat and search pages keep no title or text.</li>
-                </ul>
-                <p class="note">Load it unpacked for now; a Chrome Web Store listing is on its way. MIT licensed, with CI running type checks, unit tests and a store-build check.</p>
+              <p>How well the grouping works is still being measured, so there’s no accuracy figure here yet.</p><p class="stack"><span class="stack-label">Built with</span> TypeScript, Manifest V3, graphology, IndexedDB, Gemini Nano, Vitest, Puppeteer</p>
+              <ul>
+              <li>Tabs are clustered with a deterministic Louvain algorithm over lineage (which tab opened which), timing, co-activation, position in the tab strip and page text.</li>
+              <li>Group names come from Chrome’s built-in Summarizer API, running Gemini Nano on device in an offscreen document, with page titles as the fallback.</li>
+              <li>A Python harness mirrors the clusterer and scores it with ARI and pairwise precision, recall and F1, including per-signal ablations and a TypeScript-to-Python parity check (ARI of at least 0.98).</li>
+              <li>Private by default: nothing is recorded until you press Start, incognito is excluded, and mail, chat and search pages keep no title or text.</li>
+              </ul>
+              <p class="note">Load it unpacked for now; a Chrome Web Store listing is on its way. MIT licensed, with CI running type checks, unit tests and a store-build check.</p>
               </div>
             </details>
           </div>
         </article>
 
-        <!-- Other projects -->
-        <section class="others" aria-labelledby="others-title">
-          <h3 class="others-title" id="others-title">Other projects</h3>
-          <ul class="rows">
-            <li class="row" id="discharge-agent">
-              <p class="row-year">2026</p>
-              <div class="row-body">
-                <div class="row-head">
-                  <h4 class="row-title">Discharge summary agent</h4>
-                  <p class="row-links"><a href="https://github.com/Makilesh/discharge_summary_agent" target="_blank" rel="noopener">Code<span class="sr-only"> for the discharge summary agent on GitHub (opens in a new tab)</span></a></p>
-                </div>
-                <p>Reads a long, messy hospital record and drafts a structured discharge summary for a clinician to review, marking gaps and escalating conflicts instead of inventing data. On a 71-page record it took 208&nbsp;s and flagged 3 real conflicts with no false positives.</p>
-                <details class="more">
-                  <summary>How it works</summary>
-                  <div class="more-body">
-                    <ul>
-                      <li>Pages are rendered to images with PyMuPDF and read by Gemini models, with a local Ollama fallback.</li>
-                      <li>A deterministic LangGraph state machine runs initialize, reason, call tool, observe and verify, routed by plain Python rather than by the LLM, and capped at 25 iterations and 2 retries.</li>
-                      <li>Five cross-reference rules, such as cultures against antibiotics and critical lab values, run before every compile, fed by fuzzy medication reconciliation.</li>
-                      <li>A 17-section compiler with no LLM calls writes the summary, using explicit MISSING and CONFLICT markers for the clinician.</li>
-                      <li>A learning loop (a UCB1 bandit over 5 prompt strategies with a simulated reviewer) raised the reward from 0.8649 to 0.8827 over 10 iterations.</li>
-                      <li>On the 71-page record: 98 graph steps, 15 document types identified, 147 lab results extracted, 16 drugs reconciled, 18 escalation flags (2 critical) and 3 conflicts, all clinically legitimate. 56 tests.</li>
-                    </ul>
-                    <p class="note">Tested on one patient record so far, and the learning loop’s reviewer is simulated rather than a panel of clinicians. Built with LangGraph, Gemini, Ollama, PyMuPDF, pdfplumber and pytest.</p>
-                  </div>
-                </details>
+        <!-- Discharge summary agent -->
+        <article class="project" id="discharge-agent" aria-labelledby="discharge-title">
+            <figure>
+              <div class="cover cover-discharge"><img src="assets/img/discharge.webp" width="910" height="1300" loading="lazy" decoding="async" alt="Part of a drafted discharge summary. The principal diagnosis is marked as a conflict, listing the pages that say COPD exacerbation and the page that says pneumonia. Allergies are marked as missing for the clinician to supply."></div>
+              <figcaption>A real draft from its rules and compiler, for an invented patient, typeset here.</figcaption>
+            </figure>
+          <div class="project-head">
+            <h3 class="project-title" id="discharge-title">Discharge summary agent</h3>
+            <p class="project-meta">Healthcare, 2026</p>
+            <p class="links"><a href="https://github.com/Makilesh/discharge_summary_agent" target="_blank" rel="noopener">Code<span class="sr-only"> for the discharge summary agent on GitHub (opens in a new tab)</span></a></p>
+          </div>
+          <div class="project-body">
+            <p class="lead">Reads a long hospital record and drafts the discharge summary, marking what’s missing or in conflict instead of guessing.</p>
+            <p>On the 71-page record it was tested on, it took <strong>208&nbsp;s</strong> and raised <strong>18 flags</strong> for the clinician, 2 of them critical.</p>
+            <details class="more">
+              <summary>How it works<span class="sr-only">: the discharge summary agent</span></summary>
+              <div class="more-body">
+              <ul>
+              <li>Pages are rendered to images with PyMuPDF and read by Gemini models, with a local Ollama fallback.</li>
+              <li>A deterministic LangGraph state machine runs initialize, reason, call tool, observe and verify, routed by plain Python rather than by the LLM, and capped at 25 iterations and 2 retries.</li>
+              <li>Five cross-reference rules, such as cultures against antibiotics and critical lab values, run before every compile, fed by fuzzy medication reconciliation.</li>
+              <li>A 17-section compiler with no LLM calls writes the summary, using explicit MISSING and CONFLICT markers for the clinician.</li>
+              <li>A learning loop (a UCB1 bandit over 5 prompt strategies with a simulated reviewer) raised the reward from 0.8649 to 0.8827 over 10 iterations.</li>
+              <li>On the 71-page record: 98 graph steps, 15 document types identified, 147 lab results extracted, 16 drugs reconciled and 3 conflicts, all clinically legitimate. 56 tests.</li>
+              </ul>
+              <p class="note">Tested on one patient record so far. The learning loop’s reviewer is simulated rather than a panel of clinicians. Built with LangGraph, Gemini, Ollama, PyMuPDF, pdfplumber and pytest.</p>
               </div>
-            </li>
+            </details>
+          </div>
+        </article>
 
-            <li class="row" id="pii-detection">
-              <p class="row-year row-year-same">2026</p>
-              <div class="row-body">
-                <div class="row-head">
-                  <h4 class="row-title">Sensitive data detection</h4>
-                  <p class="row-links"><a href="https://github.com/Makilesh/Sensitive_Data_Detection-Compliance_Assistant" target="_blank" rel="noopener">Code<span class="sr-only"> for sensitive data detection on GitHub (opens in a new tab)</span></a></p>
-                </div>
-                <p>Upload a PDF, TXT or CSV to find personal and confidential data, score the risk, get a redacted copy and ask cited questions about the document. Checksums catch Aadhaar and card numbers before any model is asked; 120 tests.</p>
-                <details class="more">
-                  <summary>How it works</summary>
-                  <div class="more-body">
-                    <ul>
-                      <li>Rules first: regular expressions with checksum validation (Verhoeff for Aadhaar, Luhn for card numbers, plus PAN and IFSC formats). The LLM is never trusted to find these.</li>
-                      <li>Names come from structural cues and spaCy NER; a Gemini sweep then catches non-English names and places, and every snippet it returns is checked against the source text and dropped if absent.</li>
-                      <li>Risk scoring weighs each finding’s severity by count and density, mapped to low, medium or high.</li>
-                      <li>Document Q<span class="amp">&amp;</span>A runs over masked chunks: all-MiniLM-L6-v2 embeddings in FAISS fused with BM25 through Reciprocal Rank Fusion, refusing below a similarity floor.</li>
-                      <li>Rate-limit-aware Gemini model rotation with a local Ollama qwen2.5:14b fallback, occurrence-complete redaction with TXT, PDF and CSV export, and an audit log that stores no personal data.</li>
-                    </ul>
-                    <p class="note">On a small curated golden file, all 10 planted entities were found with 0 false positives; that is a sanity check, not a population-level accuracy claim. Built with Streamlit, spaCy, FAISS, sentence-transformers, Gemini, Ollama and Docker.</p>
-                  </div>
-                </details>
+        <!-- Last Day. The table is what its server found and planned when run on a
+             made-up organization with the repository's in-memory GitHub. -->
+        <article class="project project-wide" id="last-day" aria-labelledby="last-day-title">
+            <figure>
+              <div class="cover cover-lastday">
+                <p class="cover-title" aria-hidden="true">Last Day</p>
+                <p class="ask"><span>Remove sam from acme</span> <strong>Refused</strong></p>
+                <table class="handover">
+                  <thead><tr><th scope="col">Still depends on sam</th><th scope="col">Handover plan</th></tr></thead>
+                  <tbody>
+                    <tr><td>Sole owner of /src/ <span>api, CODEOWNERS line 3</span></td><td>Goes to team core <span>by pull request</span></td></tr>
+                    <tr><td>Deploy job that only runs for sam <span>web, deploy.yml line 6</span></td><td>Goes to lena <span>by pull request</span></td></tr>
+                    <tr><td>Admin access <span>api</span></td><td>Reduced to read</td></tr>
+                    <tr><td>Maintainer of team core <span>acme</span></td><td>Taken off the team</td></tr>
+                  </tbody>
+                </table>
               </div>
-            </li>
-
-            <li class="row" id="meeting-copilot">
-              <p class="row-year row-year-same">2026</p>
-              <div class="row-body">
-                <div class="row-head">
-                  <h4 class="row-title">Meeting Copilot</h4>
-                  <p class="row-links"><a href="https://github.com/Makilesh/SME_voice_agent" target="_blank" rel="noopener">Code<span class="sr-only"> for Meeting Copilot on GitHub (opens in a new tab)</span></a></p>
-                </div>
-                <p>A desktop overlay for Teams, Meet and Zoom that transcribes both sides of a call locally and suggests an answer within about 1 to 2&nbsp;s when the other side asks a question.</p>
-                <details class="more">
-                  <summary>How it works</summary>
-                  <div class="more-body">
-                    <ul>
-                      <li>Records system audio (the other side) and your microphone as separate channels, which separates speakers without a diarization model.</li>
-                      <li>Both channels are transcribed locally with RealtimeSTT and faster-whisper.</li>
-                      <li>When the other side asks a question, RAG over your uploaded documents (ChromaDB) and the live transcript feed a fast Gemini Flash draft, then a Gemini Pro refinement.</li>
-                      <li>The Electron overlay is excluded from screen sharing.</li>
-                    </ul>
-                    <p class="note">Started as an in-meeting expert voice bot with a wake word and multi-speaker diarization, then redesigned as a private copilot. Built with Python, FastAPI, RealtimeSTT, PyAudioWPatch, ChromaDB, Gemini and Electron.</p>
-                  </div>
-                </details>
+              <figcaption>What its server found and planned for a made-up organization, drawn here.</figcaption>
+            </figure>
+          <div class="project-head">
+            <h3 class="project-title" id="last-day-title">Last Day</h3>
+            <p class="project-meta">Offboarding agent, 2026</p>
+            <p class="links"><a href="https://github.com/Makilesh/Lastday_Offboarding_agent" target="_blank" rel="noopener">Code<span class="sr-only"> for Last Day on GitHub (opens in a new tab)</span></a></p>
+          </div>
+          <div class="project-body">
+            <p class="lead">Offboards someone from a GitHub organization without silently breaking the rules, workflows and admin rights that depend on them.</p>
+            <p>The model plans, but a small server with no model inside makes every change. It waits for a person’s approval twice, and refuses the removal while its own scan still finds anything that depends on them.</p>
+            <details class="more">
+              <summary>How it works<span class="sr-only">: Last Day</span></summary>
+              <div class="more-body">
+              <ul>
+              <li>Each dependency gets its own successor: code ownership goes to a team, a workflow tied to one login goes to a person. File changes go through pull requests.</li>
+              <li>A plan is refused if it leaves something out, adds a step nothing needs, or hands over to a team that would be left empty.</li>
+              <li>Stops for a person’s approval before anything changes, and again before the member is removed.</li>
+              <li>The model researches and proposes; a small MCP server with no model inside performs every change and enforces its own rules, re-scanning before removal and refusing while anything still depends on the member.</li>
+              <li>Repository scans run as a script in a sandbox, and GitHub credentials never enter the sandbox.</li>
+              </ul>
+              <p class="note">Runs on the TrueForge agent platform and ends with a receipt of what went to whom. 48 tests against an in-memory GitHub. It reads CODEOWNERS and everything under .github, not application code, secrets or deploy keys.</p>
               </div>
-            </li>
-
-            <li class="row" id="nagar-kuraiteer">
-              <p class="row-year row-year-same">2026</p>
-              <div class="row-body">
-                <div class="row-head">
-                  <h4 class="row-title">Nagar Kuraiteer</h4>
-                  <p class="row-links">
-                    <a href="https://nagar-kuraiteer.onrender.com/app/citizen.html" target="_blank" rel="noopener">Live demo<span class="sr-only"> of Nagar Kuraiteer (opens in a new tab)</span></a>
-                    <a href="https://github.com/Makilesh/TN_Govt_assisting_chatbot" target="_blank" rel="noopener">Code<span class="sr-only"> for Nagar Kuraiteer on GitHub (opens in a new tab)</span></a>
-                  </p>
-                </div>
-                <p>A civic grievance assistant for Tamil Nadu cities. Citizens describe a problem in Tamil, English or Tanglish; it asks only the follow-ups it needs and files a routed grievance with a tracking ID.</p>
-                <details class="more">
-                  <summary>How it works</summary>
-                  <div class="more-body">
-                    <ul>
-                      <li>Understands messy Tanglish, infers severity and asks only for what is missing, such as the location.</li>
-                      <li>Officer and CM-cell consoles with SLA tracking, escalation, duplicate detection and masking of sensitive grievances.</li>
-                      <li>Held to a government-records standard: an immutable audit trail and no hard deletes.</li>
-                      <li>Runs in a deterministic mock mode with no API key, and switches to a pool of Gemini models when a key is set.</li>
-                    </ul>
-                    <p class="note">The live demo runs on a free hosting tier and can take a few seconds to wake up.</p>
-                  </div>
-                </details>
-              </div>
-            </li>
-
-            <li class="row" id="last-day">
-              <p class="row-year row-year-same">2026</p>
-              <div class="row-body">
-                <div class="row-head">
-                  <h4 class="row-title">Last Day</h4>
-                  <p class="row-links"><a href="https://github.com/Makilesh/Lastday_Offboarding_agent" target="_blank" rel="noopener">Code<span class="sr-only"> for Last Day on GitHub (opens in a new tab)</span></a></p>
-                </div>
-                <p>An agent that offboards someone from a GitHub organization without silently breaking what depends on them: CODEOWNERS rules, workflows only they can trigger, admin rights nobody else holds.</p>
-                <details class="more">
-                  <summary>How it works</summary>
-                  <div class="more-body">
-                    <ul>
-                      <li>Finds each dependency, assigns it a successor and hands it over through pull requests.</li>
-                      <li>Stops for a person’s approval before anything changes, and again before the member is removed.</li>
-                      <li>The model researches and proposes; a small MCP server with no model inside performs every change and enforces its own rules, re-scanning before removal and refusing while anything still depends on the member.</li>
-                      <li>Repository scans run as a script in a sandbox, and GitHub credentials never enter the sandbox.</li>
-                    </ul>
-                    <p class="note">Runs on the TrueForge agent platform and ends with a receipt of what went to whom.</p>
-                  </div>
-                </details>
-              </div>
-            </li>
-
-            <li class="row" id="procurement-rag">
-              <p class="row-year row-year-same">2026</p>
-              <div class="row-body">
-                <div class="row-head">
-                  <h4 class="row-title">Procurement RAG chatbot</h4>
-                  <p class="row-links"><a href="https://github.com/Makilesh/opkey_procurement_rag_assistant" target="_blank" rel="noopener">Code<span class="sr-only"> for the procurement RAG chatbot on GitHub (opens in a new tab)</span></a></p>
-                </div>
-                <p>A session-aware chatbot over a 670-page Oracle Fusion procurement guide and a university procurement policy, with streamed answers and source citations.</p>
-                <details class="more">
-                  <summary>How it works</summary>
-                  <div class="more-body">
-                    <ul>
-                      <li>Hybrid retrieval: bge-m3 dense and BM25 sparse results fused with RRF and reranked by a cross-encoder, behind a confidence gate and a document-diversity guard.</li>
-                      <li>Follow-up questions are condensed before retrieval; answers stream from Gemini through LiteLLM with per-model, per-key budgets and a fallback chain.</li>
-                      <li>FastAPI with JWT auth, Redis-persisted multi-turn sessions, heading-aware chunking and Prometheus metrics for every RAG stage.</li>
-                      <li>Runs as a Docker Compose stack with a Gradio chat UI and a dedicated ChromaDB service.</li>
-                    </ul>
-                    <p class="note">The knowledge base deliberately pairs a software manual with an organizational policy, where the same question (“what is the approval limit?”) means different things in each.</p>
-                  </div>
-                </details>
-              </div>
-            </li>
-
-            <li class="row" id="exit-interview">
-              <p class="row-year row-year-same">2026</p>
-              <div class="row-body">
-                <div class="row-head">
-                  <h4 class="row-title">Exit interview agent</h4>
-                  <p class="row-links"><a href="https://github.com/Makilesh/Exit_Interview_Bot" target="_blank" rel="noopener">Code<span class="sr-only"> for the exit interview agent on GitHub (opens in a new tab)</span></a></p>
-                </div>
-                <p>Runs structured exit interviews by text or voice, adapts follow-up questions to the quality of each answer, flags HR concerns and writes a transcript and summary.</p>
-                <details class="more">
-                  <summary>How it works</summary>
-                  <div class="more-body">
-                    <ul>
-                      <li>A seven-state interview state machine, from the opening question to the generated summary.</li>
-                      <li>Three LLM classifiers run concurrently on every answer: a decision engine (follow up or move on), a sentiment and reason tagger, and an HR-flag detector.</li>
-                      <li>A critical flag stops the interview and shows a support panel.</li>
-                      <li>OpenAI first with an Ollama fallback; after two consecutive OpenAI failures it skips OpenAI for 60 seconds.</li>
-                      <li>Four modes (text or voice, in and out); voice modes stream over WebSocket with faster-whisper and Silero VAD.</li>
-                      <li>Writes a JSON session record, a plain-text transcript and a Markdown HR summary, from a React UI or the CLI.</li>
-                    </ul>
-                  </div>
-                </details>
-              </div>
-            </li>
-
-            <li class="row" id="agentic-rag">
-              <p class="row-year row-year-same">2026</p>
-              <div class="row-body">
-                <div class="row-head">
-                  <h4 class="row-title">Agentic RAG</h4>
-                  <p class="row-links"><a href="https://github.com/Makilesh/AGENTIC_RAG" target="_blank" rel="noopener">Code<span class="sr-only"> for Agentic RAG on GitHub (opens in a new tab)</span></a></p>
-                </div>
-                <p>Document Q<span class="amp">&amp;</span>A over PDF, Word, PowerPoint, Excel and text files that rewrites weak queries and retrieves again before answering with citations.</p>
-                <details class="more">
-                  <summary>How it works</summary>
-                  <div class="more-body">
-                    <ul>
-                      <li>Seven agents in a LangGraph state machine: query analyzer, retrieval router, executor, quality assessor, query rewriter, answer synthesizer and validator.</li>
-                      <li>Hybrid search in Milvus 2.4: 384-dimension dense vectors (all-MiniLM-L6-v2, HNSW index) and BM25-style sparse vectors, fused with Reciprocal Rank Fusion.</li>
-                      <li>When retrieval quality scores below 0.7, the query is rewritten and run again, up to 2 times.</li>
-                      <li>Semantic chunking, and Excel rows turned into natural-language descriptions before indexing.</li>
-                      <li>Gemini through LiteLLM with an Ollama Qwen 2.5 fallback, packaged with Docker Compose.</li>
-                    </ul>
-                  </div>
-                </details>
-              </div>
-            </li>
-
-            <li class="row" id="org-security">
-              <p class="row-year row-year-same">2026</p>
-              <div class="row-body">
-                <div class="row-head">
-                  <h4 class="row-title">GitHub org security scanner</h4>
-                  <p class="row-links"><a href="https://github.com/Makilesh/Github_Org_Security" target="_blank" rel="noopener">Code<span class="sr-only"> for the GitHub org security scanner on GitHub (opens in a new tab)</span></a></p>
-                </div>
-                <p>Scans every repository in a GitHub organization for Dependabot advisories and stale access, scores each person’s contribution per repo, and suggests (never performs) access removals.</p>
-                <details class="more">
-                  <summary>How it works</summary>
-                  <div class="more-body">
-                    <ul>
-                      <li>An activity score from log-scaled commits, reviews and pull requests with a 180-day half-life, weighed against each person’s permission level.</li>
-                      <li>A rate-limit-aware HTTP client with ETag caching and Retry-After handling; idempotent SQLite upserts and resumable runs.</li>
-                      <li>Org owners, bots and allowlisted accounts are never flagged.</li>
-                      <li>Writes one self-contained HTML dashboard that works offline, with a deterministic demo mode.</li>
-                    </ul>
-                    <p class="note">156 tests, with CI and a weekly scan workflow.</p>
-                  </div>
-                </details>
-              </div>
-            </li>
-
-            <li class="row" id="ai-cmo">
-              <p class="row-year row-year-same">2026</p>
-              <div class="row-body">
-                <div class="row-head">
-                  <h4 class="row-title">AI CMO</h4>
-                  <p class="row-links"><a href="https://github.com/Makilesh/Chief_Marketing_Officer_Agent" target="_blank" rel="noopener">Code<span class="sr-only"> for AI CMO on GitHub (opens in a new tab)</span></a></p>
-                </div>
-                <p>Four agents (analyst, strategist, executor and critic) turn a marketing problem into an action plan. The critic scores each plan and can force a refinement or a full replan, up to 3 rounds.</p>
-                <details class="more">
-                  <summary>How it works</summary>
-                  <div class="more-body">
-                    <ul>
-                      <li>A LangGraph workflow driving CrewAI role-based agents.</li>
-                      <li>Critic severity below 0.3 accepts the plan, 0.3 to 0.7 refines the execution, and above 0.7 rejects it and replans the strategy.</li>
-                      <li>Optional campaign memory, and a mock mode that runs the whole loop without LLM calls.</li>
-                    </ul>
-                  </div>
-                </details>
-              </div>
-            </li>
-
-            <li class="row" id="legal-engine">
-              <p class="row-year">2025</p>
-              <div class="row-body">
-                <div class="row-head">
-                  <h4 class="row-title">AI Legal Engine</h4>
-                  <p class="row-links"><a href="https://github.com/Makilesh/AI_Legal_Agent" target="_blank" rel="noopener">Code<span class="sr-only"> for the AI Legal Engine on GitHub (opens in a new tab)</span></a></p>
-                </div>
-                <p>A legal assistant over 673 Indian legal documents, including BNS, IPC, the Constitution and traffic laws, that routes questions to specialist agents and drafts documents such as FIRs and bail applications.</p>
-                <details class="more">
-                  <summary>How it works</summary>
-                  <div class="more-body">
-                    <ul>
-                      <li>Router, classifier and section-expert agents over ChromaDB with MiniLM embeddings.</li>
-                      <li>A Redis semantic cache for repeat questions, JWT auth and rate limiting.</li>
-                      <li>Drafts FIRs, bail applications, affidavits, notices and complaints, and supports voice.</li>
-                      <li>Falls back from Gemini to OpenRouter to a local Ollama model; packaged with Docker Compose.</li>
-                    </ul>
-                    <p class="note">Grew out of our THIRAN 2025 hackathon entry, a finalist in the top 5 of 500+ teams.</p>
-                  </div>
-                </details>
-              </div>
-            </li>
-
-            <li class="row" id="lead-pipeline">
-              <p class="row-year row-year-same">2025</p>
-              <div class="row-body">
-                <div class="row-head">
-                  <h4 class="row-title">Lead qualification pipeline</h4>
-                  <p class="row-links"><a href="https://github.com/Makilesh/AI_Sales_Agent" target="_blank" rel="noopener">Code<span class="sr-only"> for the lead qualification pipeline on GitHub (opens in a new tab)</span></a></p>
-                </div>
-                <p>Finds people asking for a service across Reddit, Discord, Slack and LinkedIn and qualifies them with an LLM. A three-stage heuristic pre-filter sends only 5.4% of leads to the model.</p>
-                <details class="more">
-                  <summary>How it works</summary>
-                  <div class="more-body">
-                    <ul>
-                      <li>Scrapers for Reddit (PRAW), Discord, Slack and LinkedIn (Apify).</li>
-                      <li>Three-stage pre-validation (spam and promotion, help-seeking phrases, implicit inquiry signals) before any LLM call; the README puts the LLM cost saving at 94.6%.</li>
-                      <li>GPT-4-turbo qualifies leads with Gemini 2.5 Flash as the fallback; results are de-duplicated by URL and exported to Excel and JSON from a Flask UI.</li>
-                    </ul>
-                    <p class="note">Built during my internship at Shamla Tech, tuned for real-world-asset tokenization and crypto service leads.</p>
-                  </div>
-                </details>
-              </div>
-            </li>
-
-            <li class="row" id="cua-delc">
-              <p class="row-year row-year-same">2025</p>
-              <div class="row-body">
-                <div class="row-head">
-                  <h4 class="row-title">CUA-DELC lung X-ray classifier</h4>
-                  <p class="row-links"><a href="https://github.com/Makilesh/weighted_soft_voting_for_lung_disease_classification" target="_blank" rel="noopener">Code<span class="sr-only"> for the lung X-ray classifier on GitHub (opens in a new tab)</span></a></p>
-                </div>
-                <p>Classifies chest X-rays as COVID-19, lung opacity, viral pneumonia or normal by combining InceptionV3, MobileNetV2 and VGG19, weighting each model per image by its confidence and uncertainty.</p>
-                <details class="more">
-                  <summary>How it works</summary>
-                  <div class="more-body">
-                    <ul>
-                      <li>Temperature-scaled softmax (T = 2.0) and entropy-based uncertainty for each model.</li>
-                      <li>Per-image weights of confidence<sup>α</sup> / (uncertainty + ε), with α = 1.5.</li>
-                      <li>Confidence-gated voting, with hard cases flagged for clinical review.</li>
-                      <li>Fine-tuned on the COVID-19 Radiography Dataset from ImageNet weights, with a Streamlit app.</li>
-                    </ul>
-                    <p class="note">A research and education project, not a medical device.</p>
-                  </div>
-                </details>
-              </div>
-            </li>
-          </ul>
-          <p class="others-foot"><a href="https://github.com/Makilesh?tab=repositories" target="_blank" rel="noopener">Every repository on GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
-        </section>
+            </details>
+          </div>
+        </article>
       </div>
+
+      <section class="others" aria-labelledby="others-title">
+        <h3 class="section-title" id="others-title">Other projects</h3>
+        <ul class="rows">
+          <li class="row" id="nagar-kuraiteer">
+            <div class="row-head">
+              <h4 class="row-title">Nagar Kuraiteer</h4>
+              <p class="row-meta"><span>2026</span><a href="https://nagar-kuraiteer.onrender.com/app/citizen.html" target="_blank" rel="noopener">Live demo<span class="sr-only"> of Nagar Kuraiteer (opens in a new tab)</span></a><a href="https://github.com/Makilesh/TN_Govt_assisting_chatbot" target="_blank" rel="noopener">Code<span class="sr-only"> for Nagar Kuraiteer on GitHub (opens in a new tab)</span></a></p>
+            </div>
+            <div>
+              <p>A prototype for reporting civic problems in Tamil Nadu cities, in Tamil, English or Tanglish. It asks only the follow-ups it needs.</p>
+              <details class="more">
+              <summary>How it works<span class="sr-only">: Nagar Kuraiteer</span></summary>
+              <div class="more-body">
+              <ul>
+              <li>Understands messy Tanglish, infers severity and asks only for what is missing, such as the location.</li>
+              <li>Officer and CM-cell consoles with SLA tracking, escalation, duplicate detection and masking of sensitive grievances.</li>
+              <li>Held to a government-records standard: an immutable audit trail and no hard deletes.</li>
+              <li>Runs in a deterministic mock mode with no API key, and switches to a pool of Gemini models when a key is set.</li>
+              </ul>
+              <p class="note">The live demo runs on a free hosting tier and can take a few seconds to wake up.</p>
+              </div>
+            </details>
+            </div>
+          </li>
+          <li class="row" id="org-security">
+            <div class="row-head">
+              <h4 class="row-title">GitHub org scanner</h4>
+              <p class="row-meta"><span>2026</span><a href="https://github.com/Makilesh/Github_Org_Security" target="_blank" rel="noopener">Code<span class="sr-only"> for the GitHub org scanner on GitHub (opens in a new tab)</span></a></p>
+            </div>
+            <div>
+              <p>Finds open vulnerabilities and stale access across a GitHub organization. It suggests access removals but never makes them.</p>
+              <details class="more">
+              <summary>How it works<span class="sr-only">: the GitHub org scanner</span></summary>
+              <div class="more-body">
+              <ul>
+              <li>An activity score from log-scaled commits, reviews and pull requests with a 180-day half-life, weighed against each person’s permission level.</li>
+              <li>A rate-limit-aware HTTP client with ETag caching and Retry-After handling; idempotent SQLite upserts and resumable runs.</li>
+              <li>Org owners, bots and allowlisted accounts are never flagged.</li>
+              <li>Writes one self-contained HTML dashboard that works offline, with a deterministic demo mode.</li>
+              </ul>
+              <p class="note">156 tests, with CI and a weekly scan workflow.</p>
+              </div>
+            </details>
+            </div>
+          </li>
+          <li class="row" id="pii-detection">
+            <div class="row-head">
+              <h4 class="row-title">Sensitive data detection</h4>
+              <p class="row-meta"><span>2026</span><a href="https://github.com/Makilesh/Sensitive_Data_Detection-Compliance_Assistant" target="_blank" rel="noopener">Code<span class="sr-only"> for sensitive data detection on GitHub (opens in a new tab)</span></a></p>
+            </div>
+            <div>
+              <p>Finds personal data in PDF, TXT and CSV files, redacts it and answers cited questions. Checksums catch Aadhaar and card numbers before any model is asked.</p>
+              <details class="more">
+              <summary>How it works<span class="sr-only">: Sensitive data detection</span></summary>
+              <div class="more-body">
+              <ul>
+              <li>Rules first: regular expressions with checksum validation (Verhoeff for Aadhaar, Luhn for card numbers, plus PAN and IFSC formats). The LLM is never trusted to find these.</li>
+              <li>Names come from structural cues and spaCy NER; a Gemini sweep then catches non-English names and places, and every snippet it returns is checked against the source text and dropped if absent.</li>
+              <li>Risk scoring weighs each finding’s severity by count and density, mapped to low, medium or high.</li>
+              <li>Document Q<span class="amp">&amp;</span>A runs over masked chunks: all-MiniLM-L6-v2 embeddings in FAISS fused with BM25 through Reciprocal Rank Fusion, refusing below a similarity floor.</li>
+              <li>Rate-limit-aware Gemini model rotation with a local Ollama qwen2.5:14b fallback, occurrence-complete redaction with TXT, PDF and CSV export, and an audit log that stores no personal data.</li>
+              </ul>
+              <p class="note">On a small curated golden file, all 10 planted entities were found with 0 false positives; that is a sanity check, not a population-level accuracy claim. Built with Streamlit, spaCy, FAISS, sentence-transformers, Gemini, Ollama and Docker.</p>
+              </div>
+            </details>
+            </div>
+          </li>
+          <li class="row" id="meeting-copilot">
+            <div class="row-head">
+              <h4 class="row-title">Meeting Copilot</h4>
+              <p class="row-meta"><span>2026</span><a href="https://github.com/Makilesh/SME_voice_agent" target="_blank" rel="noopener">Code<span class="sr-only"> for Meeting Copilot on GitHub (opens in a new tab)</span></a></p>
+            </div>
+            <div>
+              <p>A desktop overlay that transcribes both sides of a call locally and suggests an answer when the other side asks a question.</p>
+              <details class="more">
+              <summary>How it works<span class="sr-only">: Meeting Copilot</span></summary>
+              <div class="more-body">
+              <ul>
+              <li>Records system audio (the other side) and your microphone as separate channels, which separates speakers without a diarization model.</li>
+              <li>Both channels are transcribed locally with RealtimeSTT and faster-whisper.</li>
+              <li>When the other side asks a question, RAG over your uploaded documents (ChromaDB) and the live transcript feed a fast Gemini Flash draft, then a Gemini Pro refinement.</li>
+              <li>The Electron overlay is excluded from screen sharing.</li>
+              </ul>
+              <p class="note">Started as an in-meeting expert voice bot with a wake word and multi-speaker diarization, then redesigned as a private copilot. Built with Python, FastAPI, RealtimeSTT, PyAudioWPatch, ChromaDB, Gemini and Electron.</p>
+              </div>
+            </details>
+            </div>
+          </li>
+          <li class="row" id="procurement-rag">
+            <div class="row-head">
+              <h4 class="row-title">Procurement RAG chatbot</h4>
+              <p class="row-meta"><span>2026</span><a href="https://github.com/Makilesh/opkey_procurement_rag_assistant" target="_blank" rel="noopener">Code<span class="sr-only"> for the procurement RAG chatbot on GitHub (opens in a new tab)</span></a></p>
+            </div>
+            <div>
+              <p>Cited, streamed answers over a 670-page Oracle Fusion guide and a university procurement policy.</p>
+              <details class="more">
+              <summary>How it works<span class="sr-only">: Procurement RAG chatbot</span></summary>
+              <div class="more-body">
+              <ul>
+              <li>Hybrid retrieval: bge-m3 dense and BM25 sparse results fused with RRF and reranked by a cross-encoder, behind a confidence gate and a document-diversity guard.</li>
+              <li>Follow-up questions are condensed before retrieval; answers stream from Gemini through LiteLLM with per-model, per-key budgets and a fallback chain.</li>
+              <li>FastAPI with JWT auth, Redis-persisted multi-turn sessions, heading-aware chunking and Prometheus metrics for every RAG stage.</li>
+              <li>Runs as a Docker Compose stack with a Gradio chat UI and a dedicated ChromaDB service.</li>
+              </ul>
+              <p class="note">The knowledge base deliberately pairs a software manual with an organizational policy, where the same question (“what is the approval limit?”) means different things in each.</p>
+              </div>
+            </details>
+            </div>
+          </li>
+          <li class="row" id="exit-interview">
+            <div class="row-head">
+              <h4 class="row-title">Exit interview agent</h4>
+              <p class="row-meta"><span>2026</span><a href="https://github.com/Makilesh/Exit_Interview_Bot" target="_blank" rel="noopener">Code<span class="sr-only"> for the exit interview agent on GitHub (opens in a new tab)</span></a></p>
+            </div>
+            <div>
+              <p>Runs exit interviews by text or voice, adapts its follow-ups to each answer and flags HR concerns.</p>
+              <details class="more">
+              <summary>How it works<span class="sr-only">: Exit interview agent</span></summary>
+              <div class="more-body">
+              <ul>
+              <li>A seven-state interview state machine, from the opening question to the generated summary.</li>
+              <li>Three LLM classifiers run concurrently on every answer: a decision engine (follow up or move on), a sentiment and reason tagger, and an HR-flag detector.</li>
+              <li>A critical flag stops the interview and shows a support panel.</li>
+              <li>OpenAI first with an Ollama fallback; after two consecutive OpenAI failures it skips OpenAI for 60 seconds.</li>
+              <li>Four modes (text or voice, in and out); voice modes stream over WebSocket with faster-whisper and Silero VAD.</li>
+              <li>Writes a JSON session record, a plain-text transcript and a Markdown HR summary, from a React UI or the CLI.</li>
+              </ul>
+              </div>
+            </details>
+            </div>
+          </li>
+          <li class="row" id="agentic-rag">
+            <div class="row-head">
+              <h4 class="row-title">Agentic RAG</h4>
+              <p class="row-meta"><span>2026</span><a href="https://github.com/Makilesh/AGENTIC_RAG" target="_blank" rel="noopener">Code<span class="sr-only"> for Agentic RAG on GitHub (opens in a new tab)</span></a></p>
+            </div>
+            <div>
+              <p>Document Q<span class="amp">&amp;</span>A that rewrites weak queries and retrieves again before answering with citations.</p>
+              <details class="more">
+              <summary>How it works<span class="sr-only">: Agentic RAG</span></summary>
+              <div class="more-body">
+              <ul>
+              <li>Seven agents in a LangGraph state machine: query analyzer, retrieval router, executor, quality assessor, query rewriter, answer synthesizer and validator.</li>
+              <li>Hybrid search in Milvus 2.4: 384-dimension dense vectors (all-MiniLM-L6-v2, HNSW index) and BM25-style sparse vectors, fused with Reciprocal Rank Fusion.</li>
+              <li>When retrieval quality scores below 0.7, the query is rewritten and run again, up to 2 times.</li>
+              <li>Semantic chunking, and Excel rows turned into natural-language descriptions before indexing.</li>
+              <li>Gemini through LiteLLM with an Ollama Qwen 2.5 fallback, packaged with Docker Compose.</li>
+              </ul>
+              </div>
+            </details>
+            </div>
+          </li>
+          <li class="row" id="ai-cmo">
+            <div class="row-head">
+              <h4 class="row-title">AI CMO</h4>
+              <p class="row-meta"><span>2026</span><a href="https://github.com/Makilesh/Chief_Marketing_Officer_Agent" target="_blank" rel="noopener">Code<span class="sr-only"> for AI CMO on GitHub (opens in a new tab)</span></a></p>
+            </div>
+            <div>
+              <p>Four agents turn a marketing problem into a plan. A critic scores it and can send it back, up to 3 rounds.</p>
+              <details class="more">
+              <summary>How it works<span class="sr-only">: AI CMO</span></summary>
+              <div class="more-body">
+              <ul>
+              <li>A LangGraph workflow driving CrewAI role-based agents.</li>
+              <li>Critic severity below 0.3 accepts the plan, 0.3 to 0.7 refines the execution, and above 0.7 rejects it and replans the strategy.</li>
+              <li>Optional campaign memory, and a mock mode that runs the whole loop without LLM calls.</li>
+              </ul>
+              </div>
+            </details>
+            </div>
+          </li>
+          <li class="row" id="legal-engine">
+            <div class="row-head">
+              <h4 class="row-title">AI Legal Engine</h4>
+              <p class="row-meta"><span>2025</span><a href="https://github.com/Makilesh/AI_Legal_Agent" target="_blank" rel="noopener">Code<span class="sr-only"> for the AI Legal Engine on GitHub (opens in a new tab)</span></a></p>
+            </div>
+            <div>
+              <p>A legal assistant over 673 Indian legal documents that also drafts FIRs, bail applications and notices.</p>
+              <details class="more">
+              <summary>How it works<span class="sr-only">: AI Legal Engine</span></summary>
+              <div class="more-body">
+              <ul>
+              <li>Router, classifier and section-expert agents over ChromaDB with MiniLM embeddings.</li>
+              <li>A Redis semantic cache for repeat questions, JWT auth and rate limiting.</li>
+              <li>Drafts FIRs, bail applications, affidavits, notices and complaints, and supports voice.</li>
+              <li>Falls back from Gemini to OpenRouter to a local Ollama model; packaged with Docker Compose.</li>
+              </ul>
+              <p class="note">Grew out of our THIRAN 2025 hackathon entry, a finalist in the top 5 of 500+ teams.</p>
+              </div>
+            </details>
+            </div>
+          </li>
+          <li class="row" id="lead-pipeline">
+            <div class="row-head">
+              <h4 class="row-title">Lead qualification pipeline</h4>
+              <p class="row-meta"><span>2025</span><a href="https://github.com/Makilesh/AI_Sales_Agent" target="_blank" rel="noopener">Code<span class="sr-only"> for the lead qualification pipeline on GitHub (opens in a new tab)</span></a></p>
+            </div>
+            <div>
+              <p>Finds people asking for a service on Reddit, Discord, Slack and LinkedIn. A pre-filter sends only 5.4% of leads to the LLM.</p>
+              <details class="more">
+              <summary>How it works<span class="sr-only">: Lead qualification pipeline</span></summary>
+              <div class="more-body">
+              <ul>
+              <li>Scrapers for Reddit (PRAW), Discord, Slack and LinkedIn (Apify).</li>
+              <li>Three-stage pre-validation (spam and promotion, help-seeking phrases, implicit inquiry signals) before any LLM call; the README puts the LLM cost saving at 94.6%.</li>
+              <li>GPT-4-turbo qualifies leads with Gemini 2.5 Flash as the fallback; results are de-duplicated by URL and exported to Excel and JSON from a Flask UI.</li>
+              </ul>
+              <p class="note">Built during my internship at Shamla Tech, tuned for real-world-asset tokenization and crypto service leads.</p>
+              </div>
+            </details>
+            </div>
+          </li>
+          <li class="row" id="cua-delc">
+            <div class="row-head">
+              <h4 class="row-title">CUA-DELC lung X-ray classifier</h4>
+              <p class="row-meta"><span>2025</span><a href="https://github.com/Makilesh/weighted_soft_voting_for_lung_disease_classification" target="_blank" rel="noopener">Code<span class="sr-only"> for the lung X-ray classifier on GitHub (opens in a new tab)</span></a></p>
+            </div>
+            <div>
+              <p>Classifies chest X-rays with three CNNs, weighting each one per image by its confidence and uncertainty.</p>
+              <details class="more">
+              <summary>How it works<span class="sr-only">: CUA-DELC lung X-ray classifier</span></summary>
+              <div class="more-body">
+              <ul>
+              <li>Temperature-scaled softmax (T = 2.0) and entropy-based uncertainty for each model.</li>
+              <li>Per-image weights of confidence<sup>α</sup> / (uncertainty + ε), with α = 1.5.</li>
+              <li>Confidence-gated voting, with hard cases flagged for clinical review.</li>
+              <li>Fine-tuned on the COVID-19 Radiography Dataset from ImageNet weights, with a Streamlit app.</li>
+              </ul>
+              <p class="note">A research and education project, not a medical device.</p>
+              </div>
+            </details>
+            </div>
+          </li>
+        </ul>
+        <p class="others-foot"><a href="https://github.com/Makilesh?tab=repositories" target="_blank" rel="noopener">Every repository on GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
+      </section>
     </section>
 
     <!-- ============================== EXPERIENCE ============================== -->
     <section class="section" id="experience" aria-labelledby="experience-title">
-      <div class="wrap">
         <h2 class="section-title" id="experience-title">Experience</h2>
 
         <article class="entry" aria-labelledby="ivorah-title">
@@ -627,15 +602,13 @@
               <li>Developed an AI shopping assistant for a Shopify store, plus Python APIs with FastAPI and Flask, containerized with Docker.</li>
             </ul>
             <p class="stack"><span class="stack-label">Stack</span> Python, LangChain, Twilio, Pinecone, Whisper, RealtimeSTT, pyannote.audio, OpenAI and Gemini APIs, Selenium, Playwright, AsyncIO, FastAPI, Flask, Docker</p>
-            <p class="stack"><span class="stack-label">Related</span> <a href="#voice-agent">Full-duplex voice agent</a>, <a href="#meeting-copilot">Meeting Copilot</a></p>
+            <p class="stack"><span class="stack-label">Related</span> <a href="#voice-agent">Voice Engine</a>, <a href="#meeting-copilot">Meeting Copilot</a></p>
           </div>
         </article>
-      </div>
     </section>
 
     <!-- ============================== BACKGROUND ============================== -->
     <section class="section" id="background" aria-labelledby="background-title">
-      <div class="wrap">
         <h2 class="section-title" id="background-title">Background</h2>
 
         <div class="entry">
@@ -681,19 +654,17 @@
             </dl>
           </div>
         </div>
-      </div>
     </section>
 
     <!-- ============================== CONTACT ============================== -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
         <h2 class="section-title" id="contact-title">Contact</h2>
         <div class="entry">
           <div class="entry-body">
             <p class="lead">If you’re hiring for an AI/ML role, or building something with voice, retrieval or agents, email me.</p>
             <p class="contact-email">
               <a href="mailto:makilesh24225@gmail.com">makilesh24225@gmail.com</a>
-              <button class="copy" type="button" data-copy="makilesh24225@gmail.com" data-copy-done="Copied" data-copy-message="Email address copied to clipboard" hidden><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-label>Copy</span></button>
+              <button class="copy" type="button" data-copy="makilesh24225@gmail.com" data-copy-done="Copied" data-copy-message="Email address copied to clipboard" hidden><span data-label>Copy</span></button>
             </p>
             <ul class="contact-links">
               <li><a href="tel:+919894419452">+91&nbsp;98944&nbsp;19452</a></li>
@@ -704,16 +675,16 @@
             </ul>
           </div>
         </div>
-      </div>
     </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
+
+    </main>
+
+    <footer class="site-footer">
       <p>© 2026 Makilesh M. Last updated December 2026.</p>
       <a href="#top">Back to top</a>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <div class="sr-only" aria-live="polite" id="live-region"></div>
 </body>
